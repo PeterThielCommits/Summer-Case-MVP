@@ -1,16 +1,21 @@
 "use client";
 import { RotateCcw, Search, Share2, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, NOMINEES, type Category } from "@/lib/data";
 import { filterNominees, fmt, type SortKey } from "@/lib/race";
 import { renderShareCard, shareCard } from "@/lib/share";
 import { CountBoard } from "./CountBoard";
 import { Countdown } from "./Countdown";
+import { Lockup } from "./Logo";
 import { NomineeSheet } from "./NomineeSheet";
 import { Portrait } from "./Portrait";
 import { Seal } from "./Seal";
 import { Slip } from "./Slip";
 import { useRace } from "./useRace";
+import { EmblemFallback } from "./three/EmblemFallback";
+
+const BallotScene = dynamic(() => import("./three/BallotScene"), { ssr: false, loading: () => <EmblemFallback className="hero-3d" /> });
 
 const byId = Object.fromEntries(NOMINEES.map((n) => [n.id, n]));
 const indexOf = Object.fromEntries(NOMINEES.map((n, i) => [n.id, i]));
@@ -88,6 +93,15 @@ export function PeoplesChoice() {
     setNotice(r === "downloaded" ? "Slip image saved. Post it anywhere." : r === "shared" ? "Slip shared." : "");
   };
 
+  // Feeds the CSS tilt on the hovered slip; the CSS ignores it for touch and reduced motion.
+  const tilt = (e: React.PointerEvent) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>(".slip");
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width) - 0.5) * 7}deg`);
+    el.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 5}deg`);
+  };
+
   const leaderVotes = race.board[0].votes;
   const top3 = race.board.slice(0, 3);
   const mineName = race.ballot ? byId[race.ballot.id].name : null;
@@ -98,8 +112,8 @@ export function PeoplesChoice() {
       <header className="mast">
         <div className="mast-inner">
           <a className="brand" href="#top" aria-label="Founders League Awards 2026, People's Choice">
-            <Seal className="brand-seal" />
-            <span className="brand-text"><span>Founders League</span><span>Awards 2026</span></span>
+            <Lockup className="brand-lockup" />
+            <span className="brand-text"><span>Awards</span><span>2026</span></span>
           </a>
           <nav className="mast-nav" aria-label="Sections">
             <a href="#ballot">Ballot</a>
@@ -130,6 +144,7 @@ export function PeoplesChoice() {
             </div>
             <div className="hero-seal">
               <Seal className="seal-big" spin />
+              <BallotScene className="hero-3d" />
               <div className="seal-core" aria-hidden="true">
                 <span>Public ballot</span>
                 <strong>2026</strong>
@@ -199,7 +214,7 @@ export function PeoplesChoice() {
               <button type="button" className="btn-line" onClick={() => { setQuery(""); setCategory("All"); }}>Show all nominees</button>
             </div>
           ) : (
-            <div className="slips">
+            <div className="slips" onPointerMove={tilt}>
               {list.map((n) => (
                 <Slip
                   key={n.id}
@@ -239,7 +254,7 @@ export function PeoplesChoice() {
       </main>
 
       <footer className="foot">
-        <Seal className="foot-seal" />
+        <Lockup className="foot-lockup" />
         <p>Founders League Awards 2026 · People&apos;s Choice</p>
         <p>Demo build. All nominees and figures are fictional. Portraits: Unsplash.</p>
       </footer>

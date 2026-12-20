@@ -5,6 +5,7 @@ import { fmt } from "./race";
 const INK = "#1f2f86";
 const PAPER = "#eef2ee";
 const STAMP = "#6c2fae";
+const CYAN = "#0a7fa8";
 
 export const nomineeUrl = (id: string) => `${location.origin}${location.pathname}#nominee=${id}`;
 
@@ -37,6 +38,8 @@ export async function renderShareCard(n: Nominee, rank: number, votes: number, v
 
   g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(48, 48, W - 96, H - 96);
   g.lineWidth = 1; g.strokeRect(60, 60, W - 120, H - 120);
+
+  lockup(g, 580, 196);
 
   g.fillStyle = INK;
   g.font = "600 26px 'Public Sans Variable', sans-serif";
@@ -79,6 +82,17 @@ export async function renderShareCard(n: Nominee, rank: number, votes: number, v
 
   if (voted) stamp(g, 840, 520);
   return new Promise((r) => c.toBlob((b) => r(b!), "image/png"));
+}
+
+/** Founders League mark (italic F, viewBox 100×64) with its two-line wordmark. */
+function lockup(g: CanvasRenderingContext2D, x: number, y: number) {
+  g.save(); g.translate(x, y); g.scale(1.1, 1.1);
+  g.fillStyle = INK; g.fill(new Path2D("M24 0H100L93.5 14H36.5L20.5 50H2Z"));
+  g.fillStyle = CYAN; g.fill(new Path2D("M35 22H86L80 35H29Z"));
+  g.restore();
+  g.save(); g.fillStyle = INK; g.fontStretch = "expanded"; g.font = "850 32px 'Archivo Variable', sans-serif"; g.letterSpacing = "5px";
+  g.fillText("FOUNDERS", x + 128, y + 22); g.fillText("LEAGUE", x + 128, y + 56);
+  g.restore();
 }
 
 function wrap(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, lh: number) {
