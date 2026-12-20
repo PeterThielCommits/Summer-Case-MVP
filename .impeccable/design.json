@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T08:06:07+00:00",
+  "title": "Design System: People's Choice · Founders League Awards 2026",
+  "extensions": {
+    "colorMeta": {
+      "security-paper": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "canonical": "#eef2ee",
+        "tonalRamp": [
+          "#090c09",
+          "#232623",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a2a6a2",
+          "#c6cac6",
+          "#ecf0ec"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Paper",
+        "canonical": "#e1e8e3",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#242624",
+          "#404341",
+          "#5f6260",
+          "#7f8480",
+          "#a1a7a3",
+          "#c5cbc6",
+          "#eaf0ec"
+        ]
+      },
+      "slip-white": {
+        "role": "neutral",
+        "displayName": "Slip White",
+        "canonical": "#f9fbf9",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#242524",
+          "#414241",
+          "#606260",
+          "#818381",
+          "#a4a5a4",
+          "#c8cac8",
+          "#edefed"
+        ]
+      },
+      "cobalt-ink": {
+        "role": "primary",
+        "displayName": "Cobalt Intaglio Ink",
+        "canonical": "#1f2f86",
+        "tonalRamp": [
+          "#04003c",
+          "#0f1665",
+          "#25378c",
+          "#445ba9",
+          "#677ec6",
+          "#8ca2e3",
+          "#b3c7ff",
+          "#dcedff"
+        ]
+      },
+      "cobalt-ink-soft": {
+        "role": "primary",
+        "displayName": "Soft Cobalt",
+        "canonical": "#39468f",
+        "tonalRamp": [
+          "#050130",
+          "#161c56",
+          "#2f3a7e",
+          "#4c5ba1",
+          "#6e7ebf",
+          "#92a2dd",
+          "#b8c7fc",
+          "#e0edff"
+        ]
+      },
+      "cobalt-ink-deep": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "#16226a",
+        "tonalRamp": [
+          "#030038",
+          "#10195f",
+          "#2a3b7f",
+          "#4a5d9c",
+          "#6d80b9",
+          "#91a3d6",
+          "#b8c8f4",
+          "#e0eeff"
+        ]
+      },
+      "rule-line": {
+        "role": "primary",
+        "displayName": "Rule Line",
+        "canonical": "rgb(31 47 134 / 0.2)",
+        "tonalRamp": [
+          "#04003c",
+          "#0f1665",
+          "#25378c",
+          "#445ba9",
+          "#677ec6",
+          "#8ca2e3",
+          "#b3c7ff",
+          "#dcedff"
+        ]
+      },
+      "rule-line-strong": {
+        "role": "primary",
+        "displayName": "Rule Line Strong",
+        "canonical": "rgb(31 47 134 / 0.55)",
+        "tonalRamp": [
+          "#04003c",
+          "#0f1665",
+          "#25378c",
+          "#445ba9",
+          "#677ec6",
+          "#8ca2e3",
+          "#b3c7ff",
+          "#dcedff"
+        ]
+      },
+      "stamp-violet": {
+        "role": "secondary",
+        "displayName": "Methyl-Violet Stamp",
+        "canonical": "#6c2fae",
+        "tonalRamp": [
+          "#18003a",
+          "#350062",
+          "#54188e",
+          "#753db7",
+          "#9466d4",
+          "#b58ef1",
+          "#d7b6ff",
+          "#fadeff"
+        ]
+      },
+      "plate-cobalt": {
+        "role": "neutral",
+        "displayName": "Cobalt Plate",
+        "canonical": "#172263",
+        "tonalRamp": [
+          "#030034",
+          "#121b5a",
+          "#2d3c79",
+          "#4d5e97",
+          "#6f80b4",
+          "#94a3d2",
+          "#bac8f0",
+          "#e2eeff"
+        ]
+      },
+      "plate-raised": {
+        "role": "neutral",
+        "displayName": "Raised Plate",
+        "canonical": "#22307d",
+        "tonalRamp": [
+          "#040037",
+          "#12195e",
+          "#293985",
+          "#495ca2",
+          "#6b7fbf",
+          "#90a3dc",
+          "#b6c8fa",
+          "#dfedff"
+        ]
+      },
+      "on-plate": {
+        "role": "neutral",
+        "displayName": "On Plate",
+        "canonical": "#e8ecf8",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#80828a",
+          "#a2a5ae",
+          "#c5c9d3",
+          "#eaeefa"
+        ]
+      },
+      "on-plate-soft": {
+        "role": "neutral",
+        "displayName": "Soft On Plate",
+        "canonical": "#b4bde8",
+        "tonalRamp": [
+          "#080a16",
+          "#212434",
+          "#3c4056",
+          "#5a5f7b",
+          "#7980a1",
+          "#9ba3c9",
+          "#bec7f1",
+          "#e4ecff"
+        ]
+      },
+      "stamp-on-plate": {
+        "role": "secondary",
+        "displayName": "Stamp on Plate",
+        "canonical": "#c9a6f2",
+        "tonalRamp": [
+          "#10051b",
+          "#2c1d3c",
+          "#4b3860",
+          "#6c5587",
+          "#8f74b0",
+          "#b494da",
+          "#d9b8ff",
+          "#fddfff"
+        ]
+      },
+      "tally-green": {
+        "role": "tertiary",
+        "displayName": "Tally Green",
+        "canonical": "#8fe3b3",
+        "tonalRamp": [
+          "#001005",
+          "#0b2c1b",
+          "#224c35",
+          "#3a6e51",
+          "#54926f",
+          "#6fb78e",
+          "#8cdeaf",
+          "#b7ffd6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title only; Archivo at width 125."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles: ballot, count, rules."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nominee names on slips and the nominee sheet."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Vote totals, ranks, counter wheels; Archivo at width 100, tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase ballot fields: slip stubs, counter units, fact labels."
+      },
+      "microtext": {
+        "displayName": "Microtext",
+        "purpose": "Decorative security line under the masthead; aria-hidden."
+      }
+    },
+    "shadows": [
+      {
+        "name": "slip-rest",
+        "value": "0 1px 0 rgb(31 47 134 / 0.08), 0 18px 32px -26px rgb(23 34 99 / 0.5)",
+        "purpose": "Resting slip."
+      },
+      {
+        "name": "slip-hover",
+        "value": "0 1px 0 rgb(31 47 134 / 0.1), 0 26px 40px -26px rgb(23 34 99 / 0.6)",
+        "purpose": "Hovered slip, with a 2px lift."
+      },
+      {
+        "name": "podium",
+        "value": "0 18px 40px -24px rgb(23 34 99 / 0.45)",
+        "purpose": "Podium sheet over the seal."
+      },
+      {
+        "name": "ink-button-hover",
+        "value": "0 10px 22px -12px rgb(23 34 99 / 0.7)",
+        "purpose": "Ink button hover."
+      },
+      {
+        "name": "receipt",
+        "value": "0 24px 48px -20px rgb(10 16 60 / 0.6)",
+        "purpose": "Floating receipt bar."
+      },
+      {
+        "name": "counter-frame",
+        "value": "inset 0 0 0 3px #f9fbf9, inset 0 0 0 4px rgb(31 47 134 / 0.2)",
+        "purpose": "Double printed frame of the countdown counter."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgb(108 47 174 / 0.25)",
+        "purpose": "Search field focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default ease for lifts, slides, bar growth and row reordering."
+      },
+      {
+        "name": "vote-hold",
+        "value": "650ms linear",
+        "purpose": "Hold-to-stamp fill duration."
+      },
+      {
+        "name": "stamp-in",
+        "value": "0.5s cubic-bezier(0.22, 0.8, 0.3, 1)",
+        "purpose": "Stamp lands from 2.2x scale with blur."
+      },
+      {
+        "name": "slip-press",
+        "value": "0.45s",
+        "purpose": "Slip dips 3px when stamped."
+      },
+      {
+        "name": "row-reorder",
+        "value": "0.75s",
+        "purpose": "Count rows slide to new rank on a 76px pitch."
+      },
+      {
+        "name": "bar-grow",
+        "value": "0.8s",
+        "purpose": "Vote share bars."
+      },
+      {
+        "name": "seal-spin",
+        "value": "240s linear infinite",
+        "purpose": "Hero guilloche rotation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation collapses under prefers-reduced-motion; the vote hold keeps its timing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "plate-stack",
+        "value": "1080px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action, printed as a solid cobalt block.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#ballot\">Cast your vote</a>",
+      "css": ".ds-btn-ink{font-family:var(--text, 'Public Sans', system-ui, sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:2px;background:#1f2f86;color:#eef2ee;border:1.5px solid #1f2f86;font-weight:650;letter-spacing:.01em;text-decoration:none;transition:background-color .2s,box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-btn-ink:hover{background:#16226a;box-shadow:0 10px 22px -12px rgb(23 34 99/.7);transform:translateY(-1px)}.ds-btn-ink:active{transform:none;box-shadow:none}.ds-btn-ink:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action with a strong ink rule.",
+      "html": "<a class=\"ds-btn-line\" href=\"#count\">Watch the count</a>",
+      "css": ".ds-btn-line{font-family:var(--text, 'Public Sans', system-ui, sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:2px;background:transparent;color:#1f2f86;border:1.5px solid rgb(31 47 134/.55);font-weight:650;text-decoration:none;transition:border-color .2s,background-color .2s}.ds-btn-line:hover{border-color:#1f2f86;background:rgb(31 47 134/.05)}.ds-btn-line:active{background:rgb(31 47 134/.1)}.ds-btn-line:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+    },
+    {
+      "name": "Vote Button",
+      "kind": "button",
+      "refersTo": "vote",
+      "description": "Hold to stamp: violet sweeps across while held; cast state turns violet.",
+      "html": "<div style=\"display:grid;gap:8px;width:260px\"><button class=\"ds-vote\"><span class=\"ds-vote-fill\"></span><span class=\"ds-vote-l\">Vote</span><span class=\"ds-vote-h\">hold to stamp</span></button><button class=\"ds-vote ds-vote-mine\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 6 9 17l-5-5\"/></svg>Your vote</button></div>",
+      "css": ".ds-vote{font-family:var(--text, 'Public Sans', system-ui, sans-serif);position:relative;overflow:hidden;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1.5px solid #1f2f86;border-radius:2px;background:#1f2f86;color:#eef2ee;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background-color .2s}.ds-vote:hover{background:#16226a}.ds-vote-fill{position:absolute;inset:0;background:#6c2fae;transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}.ds-vote:active .ds-vote-fill{transform:scaleX(1);transition:transform .65s linear}.ds-vote-l,.ds-vote-h{position:relative}.ds-vote-h{font-size:.72rem;font-weight:500;opacity:.75}.ds-vote:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}.ds-vote-mine{background:rgb(108 47 174/.08);color:#6c2fae;border-color:#6c2fae}.ds-vote-mine:hover{background:rgb(108 47 174/.14)}"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter tags; pressed fills with ink.",
+      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\">Climate</button><button class=\"ds-chip\">Health</button></div>",
+      "css": ".ds-chip{font-family:var(--text, 'Public Sans', system-ui, sans-serif);min-height:40px;padding:.35rem .85rem;border-radius:2px;border:1.5px solid rgb(31 47 134/.2);background:transparent;color:#1f2f86;font-size:.9rem;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-chip:hover{border-color:#1f2f86}.ds-chip[aria-pressed=true]{background:#1f2f86;color:#eef2ee;border-color:#1f2f86}.ds-chip:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Slip-white field with violet caret and halo on focus.",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Search founders or companies\">",
+      "css": ".ds-search{font-family:var(--text, 'Public Sans', system-ui, sans-serif);width:320px;height:46px;padding:0 1rem;border:1.5px solid rgb(31 47 134/.55);border-radius:2px;background:#f9fbf9;color:#1f2f86;caret-color:#6c2fae;font-size:1rem;transition:border-color .2s}.ds-search::placeholder{color:#5a669f}.ds-search:hover{border-color:#1f2f86}.ds-search:focus,.ds-search:focus-visible{outline:none;border-color:#1f2f86;box-shadow:0 0 0 3px rgb(108 47 174/.25)}"
+    },
+    {
+      "name": "Ballot Slip",
+      "kind": "card",
+      "refersTo": "slip",
+      "description": "Numbered nominee slip with perforated stub and edge notches.",
+      "html": "<article class=\"ds-slip\"><header class=\"ds-stub\"><span>No. 01</span><span style=\"color:#39468f\">Climate</span><span style=\"margin-left:auto\">Leading</span></header><div class=\"ds-slip-body\"><div class=\"ds-portrait\">AO</div><h3 class=\"ds-slip-name\">Amara Okafor</h3><p class=\"ds-slip-co\">Founder, <strong>Tidewell</strong> · Lagos</p><p class=\"ds-slip-votes\"><strong>18,432</strong> votes</p><span class=\"ds-bar\"><span></span></span></div></article>",
+      "css": ".ds-slip{font-family:var(--text, 'Public Sans', system-ui, sans-serif);position:relative;width:300px;background:#f9fbf9;color:#1f2f86;border:1px solid rgb(31 47 134/.2);box-shadow:0 1px 0 rgb(31 47 134/.08),0 18px 32px -26px rgb(23 34 99/.5);transition:box-shadow .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}.ds-slip:hover{box-shadow:0 1px 0 rgb(31 47 134/.1),0 26px 40px -26px rgb(23 34 99/.6);transform:translateY(-2px)}.ds-slip::before,.ds-slip::after{content:'';position:absolute;top:calc(2.6rem - 7px);width:14px;height:14px;border-radius:50%;background:#eef2ee;border:1px solid rgb(31 47 134/.2)}.ds-slip::before{left:-8px;clip-path:inset(0 0 0 50%)}.ds-slip::after{right:-8px;clip-path:inset(0 50% 0 0)}.ds-stub{position:relative;display:flex;gap:.75rem;padding:.6rem 1rem .75rem;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ds-stub::after{content:'';position:absolute;left:10px;right:10px;bottom:-3px;height:6px;background:radial-gradient(circle,#e1e8e3 2.2px,transparent 2.6px) 0 50%/11px 6px repeat-x}.ds-slip-body{padding:.9rem 1rem 1rem}.ds-portrait{display:grid;place-items:center;aspect-ratio:4/3;background:#1f2f86;color:#eef2ee;font:800 3rem 'Archivo Variable',Archivo,sans-serif;font-stretch:125%}.ds-slip-name{margin:1rem 0 0;font:780 1.45rem/1.05 'Archivo Variable',Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}.ds-slip-co{margin:.35rem 0 0;font-size:.9rem;color:#39468f}.ds-slip-votes{margin:1rem 0 .3rem;font-size:.88rem;color:#39468f}.ds-slip-votes strong{font:750 1.35rem 'Archivo Variable',Archivo,sans-serif;color:#1f2f86;font-variant-numeric:tabular-nums}.ds-bar{display:block;height:4px;background:rgb(31 47 134/.2)}.ds-bar span{display:block;height:100%;width:100%;background:#1f2f86}"
+    },
+    {
+      "name": "Numbering Counter",
+      "kind": "custom",
+      "refersTo": "numeral",
+      "description": "Countdown set as numbering-machine wheels in a double-ruled frame.",
+      "html": "<div class=\"ds-counter\"><div class=\"ds-cg\"><span class=\"ds-cu\">Days</span><span class=\"ds-wh\">1</span></div><div class=\"ds-cg\"><span class=\"ds-cu\">&nbsp;</span><span class=\"ds-wh\">0</span></div><span class=\"ds-sep\">:</span><div class=\"ds-cg\"><span class=\"ds-cu\">Hours</span><span class=\"ds-wh\">0</span></div><div class=\"ds-cg\"><span class=\"ds-cu\">&nbsp;</span><span class=\"ds-wh\">7</span></div></div>",
+      "css": ".ds-counter{display:inline-flex;align-items:flex-end;gap:2px;padding:.55rem .8rem .6rem;background:#f9fbf9;border:1.5px solid #1f2f86;box-shadow:inset 0 0 0 3px #f9fbf9,inset 0 0 0 4px rgb(31 47 134/.2);color:#1f2f86}.ds-cg{display:grid;gap:.25rem}.ds-cu{font:700 .58rem 'Public Sans Variable','Public Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#39468f}.ds-wh{display:grid;place-items:center;width:1.55em;height:1.85em;font:750 1.9rem/1 'Archivo Variable',Archivo,sans-serif;color:#eef2ee;background:linear-gradient(#1f2f86,#2b3b96 48%,#1f2f86 52%,#16226a);border-radius:1px}.ds-sep{font:750 1.5rem/1.85 'Archivo Variable',Archivo,sans-serif;padding:0 .2rem}"
+    },
+    {
+      "name": "Count Row",
+      "kind": "custom",
+      "refersTo": "count-row",
+      "description": "Standing on the cobalt plate; podium rows invert.",
+      "html": "<ol class=\"ds-plate\"><li class=\"ds-row ds-row-podium\"><span class=\"ds-rank\">1</span><span class=\"ds-who\">Amara Okafor<small>Tidewell</small></span><span class=\"ds-n\">18,432</span></li><li class=\"ds-row\"><span class=\"ds-rank\">4</span><span class=\"ds-who\">Lukas Brenner<small>Ledgerline <em>· your vote</em></small></span><span class=\"ds-n\">15,904</span></li></ol>",
+      "css": ".ds-plate{font-family:var(--text, 'Public Sans', system-ui, sans-serif);list-style:none;margin:0;padding:1rem;display:grid;gap:8px;width:420px;background:#172263;color:#e8ecf8}.ds-row{display:grid;grid-template-columns:2.4rem 1fr auto;align-items:center;gap:.9rem;height:68px;padding:0 1rem;background:#22307d;border:1px solid rgb(180 189 232/.18);border-radius:2px;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-row:hover{background:#2a3990;border-color:rgb(180 189 232/.45)}.ds-row-podium,.ds-row-podium:hover{background:#e8ecf8;color:#172263;border-color:#e8ecf8}.ds-rank{font:850 1.6rem/1 'Archivo Variable',Archivo,sans-serif;font-stretch:125%}.ds-who{display:grid;font-weight:700;line-height:1.2}.ds-who small{font-weight:400;font-size:.82rem;color:#b4bde8}.ds-row-podium .ds-who small{color:#39468f}.ds-who em{font-style:normal;font-weight:650;color:#c9a6f2}.ds-n{font:750 1.15rem 'Archivo Variable',Archivo,sans-serif;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Official Ballot",
+    "overview": "The page is a public ballot printed on security paper. A pale grey-green ground carries hairline fibres, guilloche rosettes and a microtext rule; one cobalt intaglio ink does all the reading work; and a single violet stamp ink marks the act of voting. Every nominee is a numbered slip with a perforated stub, the countdown is a numbering-machine counter, and the live count is printed in reverse on a cobalt plate. The vote is not a click on a card but a stamp pressed onto a slip, which then leaves a serial-numbered receipt.\n\nThe world refuses the awards-show default: no black, no gold, no glossy photo grid, no cream \"premium\" paper. Portraits are pressed into ink as duotones, so twelve different photographs read as one printed sheet. Decoration exists only where security printing would put it (rosettes, wave bands, microtext, perforations), and it stays at hairline weight so type and numbers win.",
+    "keyCharacteristics": [
+      "Cool security-paper ground with crossing hairline fibres; never cream, never white.",
+      "One ink (cobalt) for type, rules, buttons and portraits; violet appears only as stamp ink.",
+      "Wide Archivo display against plain Public Sans reading text; all numbers tabular.",
+      "Square, printed edges (2px corners), 1 to 1.5px ink rules, perforations instead of card chrome.",
+      "One reversed section: the count, set on a cobalt plate."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Violet means the voter's own hand: casting, confirming, having voted, and the focus or caret mark that shows where that hand is. It never decorates, never labels a category, and never marks a leader.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Every non-vote element prints in cobalt or a tint of it; a new hue needs a printing reason, and the only one granted so far is tally green on the plate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Archivo is wide (125) for words and normal (100) for numbers; never set reading text in Archivo or headings in Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Shadow Rule",
+        "body": "Shadows are long, soft, negative-spread and tinted cobalt; they suggest a sheet lying on a sheet, never a floating card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do print every reading element in Cobalt Intaglio Ink (#1f2f86) or Soft Cobalt (#39468f) on Security Paper (#eef2ee) or Slip White (#f9fbf9).",
+      "Do reserve Methyl-Violet Stamp (#6c2fae) for casting, confirming and having voted, plus the focus ring, caret and selection.",
+      "Do set headings in Archivo at width 125 and numbers in Archivo at width 100 with tabular figures.",
+      "Do keep corners at 2px and borders at 1px or 1.5px ink rules.",
+      "Do press portraits into ink as duotones (grayscale image screened over cobalt) so the set reads as one print run.",
+      "Do keep guilloche, wave bands and microtext at hairline weight and aria-hidden.",
+      "Do confine Tally Green (#8fe3b3) to live-arrival marks on the cobalt plate."
+    ],
+    "donts": [
+      "Don't use black, gold, cream paper or full-colour glossy photography; that is the awards-show default this world refuses.",
+      "Don't use violet for categories, leaders, promotions or decoration.",
+      "Don't round cards or buttons beyond 2px or add glossy, glassy or neon effects.",
+      "Don't add hard offset shadows; shadows are soft, negative-spread and cobalt-tinted.",
+      "Don't put small uppercase kickers above headings; uppercase Label type belongs to ballot fields (stubs, units, fact labels) only.",
+      "Don't introduce colours outside the token set as raw hex in components."
+    ]
+  }
+}

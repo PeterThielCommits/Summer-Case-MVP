@@ -1,33 +1,43 @@
 "use client";
-import { RotateCcw, Search, Share2, X } from "lucide-react";
+import { ArrowDown, RotateCcw, Search, Share2, Star, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CATEGORIES, NOMINEES, type Category } from "@/lib/data";
+import { CATEGORIES, EVENT, NOMINEES, type Category } from "@/lib/data";
+import { useI18n } from "@/lib/i18n";
 import { filterNominees, fmt, type SortKey } from "@/lib/race";
 import { renderShareCard, shareCard } from "@/lib/share";
+import { useShortlist } from "@/lib/shortlist";
+import { Compare } from "./Compare";
 import { CountBoard } from "./CountBoard";
 import { Countdown } from "./Countdown";
+import { Lockup } from "./Logo";
+import { NomineeCard } from "./NomineeCard";
 import { NomineeSheet } from "./NomineeSheet";
 import { Portrait } from "./Portrait";
-import { Seal } from "./Seal";
-import { Slip } from "./Slip";
 import { useRace } from "./useRace";
 
+// three.js stays out of the main bundle; the placeholder holds the layout while it loads.
+const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false, loading: () => <div className="hero-scene-ph" aria-hidden="true" /> });
+
 const byId = Object.fromEntries(NOMINEES.map((n) => [n.id, n]));
-const indexOf = Object.fromEntries(NOMINEES.map((n, i) => [n.id, i]));
 const HASH = /^#nominee=([a-z-]+)$/;
 
 export function PeoplesChoice() {
+  const { t, lang, setLang } = useI18n();
   const race = useRace();
+  const shortlist = useShortlist();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
   const [sort, setSort] = useState<SortKey>("votes");
+  const [onlyStarred, setOnlyStarred] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [justVoted, setJustVoted] = useState<string | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
 
-  // Deep links: #nominee=<id> opens that slip, so a shared link lands on the nominee.
+  // Deep links: #nominee=<id> opens that card, so a shared link lands on the nominee.
   useEffect(() => {
     const sync = () => {
       const m = location.hash.match(HASH);
@@ -38,11 +48,11 @@ export function PeoplesChoice() {
     return () => removeEventListener("hashchange", sync);
   }, []);
 
-  // "/" jumps to search, like most search-heavy tools.
+  // "/" jumps to search.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === "/" && !/input|textarea|select/i.test(t.tagName) && !t.isContentEditable) {
+      const el = e.target as HTMLElement;
+      if (e.key === "/" && !/input|textarea|select/i.test(el.tagName) && !el.isContentEditable && !document.querySelector("dialog[open]")) {
         e.preventDefault();
         searchRef.current?.focus();
       }
@@ -61,10 +71,11 @@ export function PeoplesChoice() {
   }, []);
 
   const standingOf = useMemo(() => Object.fromEntries(race.board.map((s) => [s.id, s])), [race.board]);
+  const only = onlyStarred ? shortlist.ids : undefined;
   const list = useMemo(
-    () => filterNominees(NOMINEES, { query, category, sort, counts: race.counts, rising: race.rising }),
-    // Re-sorting on every simulated vote would shuffle cards under the cursor; sort by votes only on user input.
-    [query, category, sort, sort === "name" ? null : race.board.map((s) => s.id).join()], // eslint-disable-line react-hooks/exhaustive-deps
+    () => filterNominees(NOMINEES, { query, category, sort, counts: race.counts, rising: race.rising, lang, only }),
+    // Re-sorting on every simulated vote would shuffle cards under the cursor; follow rank changes only.
+    [query, category, sort, lang, only, sort === "name" ? null : race.board.map((s) => s.id).join()], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const voteState = (id: string) =>
@@ -75,145 +86,149 @@ export function PeoplesChoice() {
     if (!b) return;
     setJustVoted(id);
     setReceiptOpen(true);
-    setNotice(`Your vote for ${byId[id].name} is counted. Receipt ${b.serial}.`);
-    setTimeout(() => setJustVoted(null), 900);
+    setNotice(t.counted_(byId[id].name[lang], b.serial));
+    setTimeout(() => setJustVoted(null), 1200);
     navigator.vibrate?.([12, 40, 24]);
   };
 
+  const withdraw = () => { race.withdraw(); setReceiptOpen(false); setNotice(t.withdrawn); };
+
   const share = async (id: string) => {
     const s = standingOf[id];
-    setNotice("Preparing the slip image…");
-    const blob = await renderShareCard(byId[id], s.rank, s.votes, race.ballot?.id === id);
-    const r = await shareCard(byId[id], blob);
-    setNotice(r === "downloaded" ? "Slip image saved. Post it anywhere." : r === "shared" ? "Slip shared." : "");
+    setNotice(t.preparing);
+    try {
+      const blob = await renderShareCard(byId[id], lang, s.rank, s.votes, race.ballot?.id === id);
+      const r = await shareCard(byId[id], blob, lang);
+      setNotice(r === "downloaded" ? t.saved : r === "shared" ? t.sharedOk : "");
+    } catch {
+      setNotice("");
+    }
   };
+
+  const toggleCompare = (id: string) =>
+    setCompareIds((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : [c[0], id]));
 
   const leaderVotes = race.board[0].votes;
   const top3 = race.board.slice(0, 3);
-  const mineName = race.ballot ? byId[race.ballot.id].name : null;
+  const mine = race.ballot ? byId[race.ballot.id] : null;
+  const clearFilters = () => { setQuery(""); setCategory("All"); setOnlyStarred(false); };
 
   return (
     <>
-      <a className="skip" href="#ballot">Skip to the ballot</a>
+      <a className="skip" href="#ballot">{t.skip}</a>
       <header className="mast">
         <div className="mast-inner">
-          <a className="brand" href="#top" aria-label="Founders League Awards 2026, People's Choice">
-            <Seal className="brand-seal" />
-            <span className="brand-text"><span>Founders League</span><span>Awards 2026</span></span>
-          </a>
+          <a className="mast-brand" href="#top" aria-label="Founders League Awards 2026 · People's Choice"><Lockup /></a>
           <nav className="mast-nav" aria-label="Sections">
-            <a href="#ballot">Ballot</a>
-            <a href="#count">The count</a>
-            <a href="#rules">Rules</a>
+            <a href="#ballot">{t.nav.ballot}</a>
+            <a href="#count">{t.nav.count}</a>
+            <a href="#rules">{t.nav.how}</a>
           </nav>
-          <p className="mast-status">
-            <span className="demo-tag">Demo</span>
-            {mineName ? <button type="button" onClick={() => open(race.ballot!.id)}>Voted<span className="mast-name">: {mineName}</span></button> : <span>Your vote: not cast</span>}
-          </p>
+          <div className="mast-end">
+            <span className="demo-tag">{t.demo}</span>
+            {mine
+              ? <button type="button" className="mast-vote" onClick={() => open(mine.id)}><span className="mast-vote-dot" aria-hidden="true" /><span>{t.voted}<span className="mast-name">: {mine.name[lang]}</span></span></button>
+              : <span className="mast-vote is-empty">{t.notCast}</span>}
+            <button type="button" className="lang" onClick={() => setLang(lang === "ru" ? "en" : "ru")} aria-label={t.langAria}>{t.lang}</button>
+          </div>
         </div>
       </header>
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="microtext" aria-hidden="true">{"PEOPLE'S CHOICE · FOUNDERS LEAGUE AWARDS 2026 · PUBLIC BALLOT · ".repeat(12)}</div>
+          <div className="hero-scene"><HeroScene className="hero-canvas" /></div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <h1 id="hero-title">People&apos;s<br />Choice</h1>
-              <p className="hero-lead">
-                Twelve founders, one award decided by the public, not a jury. Read their slips, stamp a single vote, and send your nominee&apos;s slip to everyone who should back them too.
-              </p>
-              <Countdown now={race.now} />
+              <h1 id="hero-title" className="hero-title">
+                <span className="hero-pc">People&apos;s Choice</span>
+                <span className="hero-awards"><em>Awards</em> 2026</span>
+              </h1>
+              <p className="hero-lead">{t.heroLead}</p>
+              <Countdown now={race.now} at={race.closesAt} closed={race.closed} demo={race.demoWindow} />
               <div className="hero-actions">
-                <a className="btn-ink" href="#ballot">Cast your vote</a>
-                <a className="btn-line" href="#count">Watch the count</a>
+                <a className="btn-primary" href="#ballot">{race.closed ? t.nav.ballot : t.cta}<ArrowDown size={18} aria-hidden="true" /></a>
+                <a className="btn-line" href="#count">{t.ctaCount}</a>
               </div>
-            </div>
-            <div className="hero-seal">
-              <Seal className="seal-big" spin />
-              <div className="seal-core" aria-hidden="true">
-                <span>Public ballot</span>
-                <strong>2026</strong>
-                <span>{fmt(race.total)} votes</span>
-              </div>
-              <ol className="podium" aria-label="Top three right now">
-                {top3.map((s) => (
-                  <li key={s.id}>
-                    <button type="button" onClick={() => open(s.id)}>
-                      <span className="podium-rank">{s.rank}</span>
-                      <Portrait n={byId[s.id]} className="podium-face" eager />
-                      <span className="podium-name">{byId[s.id].name}<small>{byId[s.id].company}</small></span>
-                      <span className="podium-votes">{fmt(s.votes)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <p className="hero-event"><span>{t.eventLine}</span><span>{t.prizePool} <strong>{fmt(EVENT.prizePool)} ₸</strong></span></p>
             </div>
           </div>
+          <ol className="podium" aria-label={t.standingsNow}>
+            {top3.map((s) => {
+              const n = byId[s.id];
+              return (
+                <li key={s.id}>
+                  <button type="button" onClick={() => open(s.id)} aria-label={t.rowAria(s.rank, n.name[lang], fmt(s.votes))}>
+                    <span className="podium-rank" aria-hidden="true">{s.rank}</span>
+                    <Portrait n={n} className="podium-face" eager />
+                    <span className="podium-name" aria-hidden="true">{n.name[lang]}<small>{n.company}</small></span>
+                    <span className="podium-votes" aria-hidden="true">{fmt(s.votes)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
         <section id="ballot" className="ballot" aria-labelledby="ballot-title">
-          <div className="ballot-head">
-            <h2 id="ballot-title">The ballot</h2>
-            <p>One vote per person. Hold the button to stamp it, or tap twice.</p>
+          <div className="section-head">
+            <h2 id="ballot-title">{t.ballotTitle}</h2>
+            <p>{t.ballotNote}</p>
           </div>
 
           <div className="tools" role="search">
             <label className="search">
               <Search size={18} aria-hidden="true" />
-              <span className="sr-only">Search nominees</span>
-              <input
-                ref={searchRef}
-                type="search"
-                placeholder="Search founder, company, city"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                aria-describedby="result-count"
-              />
-              {query ? (
-                <button type="button" className="search-clear" onClick={() => { setQuery(""); searchRef.current?.focus(); }} aria-label="Clear search"><X size={16} aria-hidden="true" /></button>
-              ) : <kbd aria-hidden="true">/</kbd>}
+              <span className="sr-only">{t.searchLabel}</span>
+              <input ref={searchRef} type="search" placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="result-count" />
+              {query
+                ? <button type="button" className="search-clear" onClick={() => { setQuery(""); searchRef.current?.focus(); }} aria-label={t.clearSearch}><X size={16} aria-hidden="true" /></button>
+                : <kbd aria-hidden="true">/</kbd>}
             </label>
-            <div className="chips" role="group" aria-label="Filter by category">
+            <div className="chips" role="group" aria-label={t.sort}>
               {(["All", ...CATEGORIES] as const).map((c) => (
-                <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
+                <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}>{c === "All" ? t.all : t.cat[c]}</button>
               ))}
             </div>
           </div>
           <div className="results-bar">
-            <p id="result-count" className="result-count" aria-live="polite">
-              {list.length === NOMINEES.length ? `All ${list.length} nominees` : `${list.length} of ${NOMINEES.length} nominees`}
-            </p>
-              <label className="sort">
-                <span>Sort</span>
-                <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
-                  <option value="votes">Most votes</option>
-                  <option value="rising">Rising this minute</option>
-                  <option value="name">Name A–Z</option>
-                </select>
-              </label>
+            <p id="result-count" className="result-count" aria-live="polite">{t.results(list.length, NOMINEES.length)}</p>
+            <button type="button" className="chip-star" aria-pressed={onlyStarred} onClick={() => setOnlyStarred((v) => !v)}>
+              <Star size={15} aria-hidden="true" />{t.shortlistOnly}<span className="chip-count">{shortlist.ids.size}</span>
+            </button>
+            <label className="sort">
+              <span>{t.sort}</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+                <option value="votes">{t.sortVotes}</option>
+                <option value="rising">{t.sortRising}</option>
+                <option value="name">{t.sortName}</option>
+              </select>
+            </label>
           </div>
 
           {list.length === 0 ? (
             <div className="empty">
-              <p>No nominee matches {query ? <>“{query}”</> : "this filter"}{category !== "All" && <> in {category}</>}.</p>
-              <button type="button" className="btn-line" onClick={() => { setQuery(""); setCategory("All"); }}>Show all nominees</button>
+              <p>{t.empty(query)}</p>
+              <button type="button" className="btn-line" onClick={clearFilters}>{t.showAll}</button>
             </div>
           ) : (
-            <div className="slips">
+            <div className="cards">
               {list.map((n) => (
-                <Slip
+                <NomineeCard
                   key={n.id}
                   n={n}
-                  index={indexOf[n.id]}
                   standing={standingOf[n.id]}
                   leaderVotes={leaderVotes}
                   rising={race.rising[n.id] ?? 0}
                   voteState={voteState(n.id)}
                   serial={race.ballot?.serial}
                   justVoted={justVoted === n.id}
+                  shortlisted={shortlist.has(n.id)}
+                  comparing={compareIds.includes(n.id)}
                   onVote={() => vote(n.id)}
                   onOpen={() => open(n.id)}
                   onShare={() => share(n.id)}
+                  onShortlist={() => shortlist.toggle(n.id)}
+                  onCompare={() => toggleCompare(n.id)}
                 />
               ))}
             </div>
@@ -223,39 +238,36 @@ export function PeoplesChoice() {
         <CountBoard race={race} onOpen={open} />
 
         <section id="rules" className="rules" aria-labelledby="rules-title">
-          <h2 id="rules-title">How the count works</h2>
+          <h2 id="rules-title">{t.howTitle}</h2>
           <dl>
-            <div><dt>One vote each</dt><dd>Every visitor gets one ballot. Until polls close you can withdraw it and vote again; after that the count is final.</dd></div>
-            <div><dt>When it closes</dt><dd>Voting ends 30 December 2026 at 19:00 UTC. The countdown above runs on your device clock.</dd></div>
-            <div><dt>What you see</dt><dd>This is a demo. Nominees, projects, portraits and vote totals are fictional, and other people&apos;s votes are simulated in your browser.</dd></div>
-            <div><dt>Your receipt</dt><dd>Each ballot gets a serial number. In demo mode it lives only in this browser and is never sent anywhere.</dd></div>
+            {t.rules.map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}
           </dl>
           {race.ballot && !race.closed && (
-            <button type="button" className="btn-line" onClick={() => { race.withdraw(); setNotice("Ballot withdrawn. You can vote again."); }}>
-              <RotateCcw size={16} aria-hidden="true" /> Withdraw my ballot
-            </button>
+            <button type="button" className="btn-line" onClick={withdraw}><RotateCcw size={16} aria-hidden="true" /> {t.withdraw}</button>
           )}
         </section>
       </main>
 
       <footer className="foot">
-        <Seal className="foot-seal" />
-        <p>Founders League Awards 2026 · People&apos;s Choice</p>
-        <p>Demo build. All nominees and figures are fictional. Portraits: Unsplash.</p>
+        <Lockup />
+        <p>{t.footer}</p>
+        <p>{t.footerDemo}</p>
       </footer>
 
-      {race.ballot && receiptOpen && (
+      {race.ballot && receiptOpen && mine && (
         <div className="receipt" role="status">
-          <Portrait n={byId[race.ballot.id]} className="receipt-face" />
+          <Portrait n={mine} className="receipt-face" />
           <div className="receipt-text">
-            <strong>Ballot counted</strong>
-            <span>{byId[race.ballot.id].name} · {race.ballot.serial}</span>
+            <strong>{t.receiptTitle}</strong>
+            <span>{mine.name[lang]} · {race.ballot.serial}</span>
           </div>
-          <button type="button" className="btn-ink btn-sm" onClick={() => share(race.ballot!.id)}><Share2 size={15} aria-hidden="true" /> Share</button>
-          <button type="button" className="receipt-undo" onClick={() => { race.withdraw(); setReceiptOpen(false); setNotice("Ballot withdrawn. You can vote again."); }}>Undo</button>
-          <button type="button" className="icon-btn" onClick={() => setReceiptOpen(false)} aria-label="Dismiss receipt"><X size={16} aria-hidden="true" /></button>
+          <button type="button" className="btn-primary btn-sm" onClick={() => share(mine.id)}><Share2 size={15} aria-hidden="true" /> {t.share}</button>
+          <button type="button" className="receipt-undo" onClick={withdraw}>{t.undo}</button>
+          <button type="button" className="icon-btn" onClick={() => setReceiptOpen(false)} aria-label={t.dismiss}><X size={16} aria-hidden="true" /></button>
         </div>
       )}
+
+      <Compare ids={compareIds} race={race} onRemove={(id) => setCompareIds((c) => c.filter((x) => x !== id))} onClear={() => setCompareIds([])} onOpen={open} />
 
       <p className="sr-only" aria-live="polite">{notice}</p>
 

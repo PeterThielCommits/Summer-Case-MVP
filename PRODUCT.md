@@ -32,11 +32,15 @@ Inferred additions: one vote per visitor stored locally, simulated live votes fr
 
 ## Brand Commitments
 
-From the brief: "premium, in the style of Founders League Awards". No logo, palette or typeface supplied; the visual concept is delegated.
+Confirmed by the user (Instagram @founders.league.hq screenshots, 20 Dec 2026): Founders League | Startup Network, a startup community in Kazakhstan, partner of the AI Startify ecosystem. Binding identity:
+- Mark: an italic "F" built from two parallelograms, the top bar and stem in white (on dark) or black (on light), the middle bar in bright cyan-blue. Wordmark "FOUNDERS LEAGUE" in a heavy geometric sans, tagline "STARTUP NETWORK".
+- Awards world: deep space navy to black, planet horizon with blue atmospheric glow, snowy Almaty mountains, a crystal-glass trophy carrying the F mark, cyan glow lines. "AWARDS" set in bold italic cyan beside a white "2026".
+- Event facts from their posters: Founders League Awards 2026, 20 December 2026, Almaty, gala evening. Nominations: People's Choice Award, Youth Startup Community Builder of the Year, Student Founder of the Year, Female Founder of the Year, AI & Technology Innovation, Social Impact Startup. Prize pool 13,700,000 ₸ to support young founders in Kazakhstan.
+The user asked for 3D "wow" elements and explicitly no AI-slop look.
 
 ## Evidence on Hand
 
-None. All nominees, projects, photos and vote counts are synthetic demo data and must be labeled as such. Do not invent sponsors, prize amounts, press or real people.
+None. All nominees, projects, photos and vote counts are synthetic demo data and must be labeled as such. Never present the real ambassadors or people from their posters as nominees. Do not invent sponsors, prize amounts, press or real people.
 
 ## Product Principles
 
@@ -47,4 +51,4 @@ None. All nominees, projects, photos and vote counts are synthetic demo data and
 
 ## Accessibility & Inclusion
 
-Inferred: WCAG 2.2 AA, keyboard voting, reduced-motion respected.
+Inferred: WCAG 2.2 AA, keyboard voting, reduced-motion respected. Russian and English interface (audience in Kazakhstan); 3D must degrade to a static image without WebGL.

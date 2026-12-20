@@ -1,4 +1,4 @@
-import type { Category, Nominee } from "./data";
+import type { Category, Lang, Nominee } from "./data";
 
 export type Counts = Record<string, number>;
 export type SortKey = "votes" | "rising" | "name";
@@ -33,23 +33,23 @@ export function projected(votes: number, pacePerHour: number, msLeft: number): n
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 
-/** Accent-insensitive search over name, company, tagline, city and category. */
+/** Accent- and case-insensitive search over both languages of name, city and tagline, plus company and category. */
 export function matches(n: Nominee, query: string): boolean {
   const q = fold(query);
   if (!q) return true;
-  const hay = fold([n.name, n.company, n.tagline, n.city, n.category].join(" "));
+  const hay = fold([n.name.ru, n.name.en, n.company, n.tagline.ru, n.tagline.en, n.city.ru, n.city.en, n.category].join(" "));
   return q.split(/\s+/).every((word) => hay.includes(word));
 }
 
 export function filterNominees(
   nominees: Nominee[],
-  { query, category, sort, counts, rising }: { query: string; category: Category | "All"; sort: SortKey; counts: Counts; rising: Counts },
+  { query, category, sort, counts, rising, lang = "en", only }: { query: string; category: Category | "All"; sort: SortKey; counts: Counts; rising: Counts; lang?: Lang; only?: Set<string> },
 ): Nominee[] {
-  const list = nominees.filter((n) => (category === "All" || n.category === category) && matches(n, query));
+  const list = nominees.filter((n) => (category === "All" || n.category === category) && (!only || only.has(n.id)) && matches(n, query));
   const by: Record<SortKey, (a: Nominee, b: Nominee) => number> = {
     votes: (a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0),
     rising: (a, b) => (rising[b.id] ?? 0) - (rising[a.id] ?? 0) || (counts[b.id] ?? 0) - (counts[a.id] ?? 0),
-    name: (a, b) => a.name.localeCompare(b.name),
+    name: (a, b) => a.name[lang].localeCompare(b.name[lang], lang),
   };
   return [...list].sort(by[sort]);
 }
@@ -70,10 +70,11 @@ export function weightedPick(weights: number[], r: number): number {
   return weights.length - 1;
 }
 
-/** Receipt serial for a demo vote, e.g. "PC26-0007-4K9Q". Stable for the same nominee and time. */
+/** Receipt serial for a demo vote, e.g. "FLA26-0007-4K9Q". Stable for the same nominee and time. */
 export function receiptSerial(nomineeIndex: number, castAt: number): string {
   const tail = (castAt % 1_679_616).toString(36).toUpperCase().padStart(4, "0");
-  return `PC26-${String(nomineeIndex + 1).padStart(4, "0")}-${tail}`;
+  return `FLA26-${String(nomineeIndex + 1).padStart(4, "0")}-${tail}`;
 }
 
-export const fmt = (n: number) => n.toLocaleString("en-US");
+/** Thin-space grouped numbers, the same in both languages so columns stay aligned. */
+export const fmt = (n: number) => n.toLocaleString("en-US").replace(/,/g, "\u202f");

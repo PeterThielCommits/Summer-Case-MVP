@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CLOSES_AT, FEED_CITIES, NOMINEES } from "@/lib/data";
+import { EVENT, FEED_CITIES, NOMINEES, type Text } from "@/lib/data";
+import { deadline } from "@/lib/deadline";
 import { receiptSerial, standings, weightedPick, type Counts } from "@/lib/race";
 
 export type Ballot = { id: string; at: number; serial: string };
-export type FeedItem = { key: number; id: string; city: string; at: number; mine?: boolean };
+export type FeedItem = { key: number; id: string; city: Text; at: number; mine?: boolean };
 
 const STORAGE_KEY = "fla26-pc-ballot";
 const RISING_WINDOW = 60_000;
@@ -31,9 +32,12 @@ export function useRace() {
   const log = useRef<{ id: string; at: number }[]>([]);
   const seq = useRef(0);
   const now = useNow();
-  const closed = now !== null && now >= CLOSES_AT;
+  const [forceClosed, setForceClosed] = useState(false);
+  useEffect(() => setForceClosed(new URLSearchParams(location.search).get("state") === "closed"), []);
+  const window_ = now === null ? { at: EVENT.date, demo: false, closed: false } : deadline(now, EVENT.date, forceClosed);
+  const closed = window_.closed;
 
-  const record = useCallback((id: string, city: string, mine = false) => {
+  const record = useCallback((id: string, city: Text, mine = false) => {
     const at = Date.now();
     log.current.push({ id, at });
     setCounts((c) => ({ ...c, [id]: (c[id] ?? 0) + 1 }));
@@ -86,7 +90,7 @@ export function useRace() {
     const next = { id, at, serial: receiptSerial(NOMINEES.findIndex((n) => n.id === id), at) };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setBallot(next);
-    record(id, "You", true);
+    record(id, { ru: "", en: "" }, true);
     return next;
   }, [ballot, closed, record]);
 
@@ -110,7 +114,7 @@ export function useRace() {
   const board = useMemo(() => standings(NOMINEES, (n) => counts[n.id]), [counts]);
   const total = useMemo(() => Object.values(counts).reduce((a, b) => a + b, 0), [counts]);
 
-  return { counts, feed, ballot, vote, withdraw, rising, board, total, now, closed, live, setLive, startRank: START_RANK };
+  return { counts, feed, ballot, vote, withdraw, rising, board, total, now, closed, closesAt: window_.at, demoWindow: window_.demo, live, setLive, startRank: START_RANK };
 }
 
 export type Race = ReturnType<typeof useRace>;

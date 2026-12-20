@@ -5,20 +5,20 @@ primary_target: "app/page.tsx"
 related_targets: []
 ---
 
-# Surface: People's Choice voting page
+# Surface: People's Choice voting page (Founders League Awards 2026)
 
-Scope: single route `/` (app/page.tsx). Mode: Persuade (the visitor decides and casts a vote). Audience and job: see PRODUCT.md. Proof: the live count itself (synthetic demo data, labeled). Constraints: Next.js, no backend, demo voting, mobile first. User priorities: mobile vote ritual and the live race weigh the same.
+Scope: single route `/`. Mode: Persuade. Audience: Kazakhstan founder community, mostly on phones from Instagram links, RU/EN. Proof: the live count (synthetic, labeled). Constraints: Next.js static, demo voting, mobile first, 3D with static fallback.
 
 ## Direction contract
 
-THESIS: People's Choice is an official public ballot, printed like security paper. The page refuses the category default of black, gold and glossy photo grid: every nominee is a numbered ballot slip and the vote is an ink stamp pressed onto it.
+THESIS: The People's Choice page is the Founders League Awards night itself, held in orbit. A crystal F trophy turns in real 3D above a lit planet horizon, and the public decides who lifts it. The page refuses the generic dark award template of gold, laurels and a glossy photo grid, and refuses the ballot-paper world it replaces.
 
-OWN-WORLD: Cool security paper ground (pale grey-green, never cream) with fine guilloche rosettes and microtext rules. Cobalt intaglio ink carries type and lines; methyl-violet stamp ink is used only for votes cast. Slips have perforated stub edges, serial numbers and duotone ink portraits. Wide Archivo for display, Public Sans for reading.
+OWN-WORLD: Deep space navy (#030814 to #0a2147) with a cyan atmosphere rim. The cyan-blue F bar is the only accent. White Montserrat heavy display with italic cyan "AWARDS", Onest for reading. Glass is used only where the brand uses crystal (the trophy, the vote mark), never as decorative panels. Hairline cyan rules and faceted, parallelogram-cut corners echo the F mark.
 
-STORY: The visitor sees the race and the time left at once, finds a nominee by search or category, opens the slip, stamps a vote, gets a numbered receipt, and shares the nominee's slip as an image or link.
+STORY: The visitor sees the trophy, the time left and the top three, finds a nominee by search or nomination, opens them, holds to vote (a crystal shard locks onto the card), gets a receipt, and shares a branded card or QR code.
 
-FIRST VIEWPORT: A big wide title "People's Choice" over a guilloche seal, a countdown set as a serial-number counter, the live top three on a counting sheet, and the primary "Cast your vote" action that jumps to the ballot. On phones: title, countdown, then the action, with the top three in one row.
+FIRST VIEWPORT: Left: F mark lockup, "People's Choice" huge with "AWARDS 2026" italic cyan, a one-line promise, the countdown and the primary "Vote" action. Right: the WebGL crystal trophy over the planet arc. The top-three strip sits along the bottom edge. On phones the trophy sits above the title, then the countdown, the action and the top three.
 
-FORM: Official ballot. Position 4 of 7 in the grounded list (assigned). seed:6c3d7b053733dd56. Degraded roll (no challengers). The user chose it over Election night and The usual.
+FORM: seed: none (pinned) — "Вот их логотип, инстаграм аккаунт… Ты должен полностью анализировать их дизайн… выбрать полностью элементы их логотип… добавь некоторые 3д элементы которые дают прям вау эффект". The brand world is pinned by the user's own materials.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
