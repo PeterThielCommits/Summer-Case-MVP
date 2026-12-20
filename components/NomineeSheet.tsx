@@ -64,9 +64,8 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
           <div className="sheet-top">
             <Portrait n={n} className="sheet-face" eager />
             <div>
-              <p className="sheet-cat">{n.category} · {n.city}</p>
               <h2 id="sheet-title" className="sheet-name">{n.name}</h2>
-              <p className="sheet-company">{n.role}, <strong>{n.company}</strong></p>
+              <p className="sheet-company">{n.role}, <strong>{n.company}</strong><br />{n.category} · {n.city}</p>
             </div>
           </div>
           <p className="sheet-tagline">{n.tagline}</p>
@@ -82,6 +81,7 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
           <div className="sheet-vote">
             <VoteButton name={n.name} state={voteState} onVote={onVote} size="lg" />
             {voteState === "mine" && serial && <p className="sheet-serial">Receipt {serial}</p>}
+            {voteState === "mine" && <Stamp serial={serial} />}
           </div>
           <div className="sheet-share">
             <p className="sheet-share-title">Share this slip</p>
@@ -95,7 +95,6 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
               ))}
             </div>
           </div>
-          {voteState === "mine" && <Stamp serial={serial} />}
         </div>
       )}
     </dialog>

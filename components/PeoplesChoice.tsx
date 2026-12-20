@@ -178,18 +178,20 @@ export function PeoplesChoice() {
                 <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
               ))}
             </div>
-            <label className="sort">
-              <span>Sort</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
-                <option value="votes">Most votes</option>
-                <option value="rising">Rising this minute</option>
-                <option value="name">Name A–Z</option>
-              </select>
-            </label>
           </div>
-          <p id="result-count" className="result-count" aria-live="polite">
-            {list.length === NOMINEES.length ? `All ${list.length} nominees` : `${list.length} of ${NOMINEES.length} nominees`}
-          </p>
+          <div className="results-bar">
+            <p id="result-count" className="result-count" aria-live="polite">
+              {list.length === NOMINEES.length ? `All ${list.length} nominees` : `${list.length} of ${NOMINEES.length} nominees`}
+            </p>
+              <label className="sort">
+                <span>Sort</span>
+                <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+                  <option value="votes">Most votes</option>
+                  <option value="rising">Rising this minute</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+          </div>
 
           {list.length === 0 ? (
             <div className="empty">

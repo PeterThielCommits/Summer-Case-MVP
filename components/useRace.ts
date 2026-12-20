@@ -40,6 +40,17 @@ export function useRace() {
     setFeed((f) => [{ key: ++seq.current, id, city, at, mine }, ...f].slice(0, 24));
   }, []);
 
+  // Seed the feed with the last few simulated ballots (already inside the base counts) so it is never empty on arrival.
+  useEffect(() => {
+    const now = Date.now();
+    setFeed(Array.from({ length: 6 }, (_, i) => ({
+      key: ++seq.current,
+      id: NOMINEES[weightedPick(NOMINEES.map((n) => n.heat), Math.random())].id,
+      city: FEED_CITIES[(i * 5 + 3) % FEED_CITIES.length],
+      at: now - (i + 1) * 9000,
+    })));
+  }, []);
+
   // Restore this visitor's ballot. Demo mode: one vote per browser, kept in localStorage.
   useEffect(() => {
     try {

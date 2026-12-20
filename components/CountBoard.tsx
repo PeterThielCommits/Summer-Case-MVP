@@ -58,8 +58,8 @@ export function CountBoard({ race, onOpen }: { race: Race; onOpen: (id: string) 
                     </span>
                     <Portrait n={n} className="row-face" />
                     <span className="row-who" aria-hidden="true">
-                      <span className="row-name">{n.name}{mine && <em> · your vote</em>}</span>
-                      <span className="row-co">{n.company}</span>
+                      <span className="row-name">{n.name}</span>
+                      <span className="row-co">{n.company}{mine && <em> · your vote</em>}</span>
                     </span>
                     <span className="row-bar" aria-hidden="true"><span style={{ transform: `scaleX(${s.votes / leader})` }} /></span>
                     <span className="row-votes" aria-hidden="true">{fmt(s.votes)}<small>{(s.share * 100).toFixed(1)}%</small></span>
