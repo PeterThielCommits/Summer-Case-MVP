@@ -61,10 +61,10 @@ export function useRace() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Ballot | null;
       if (saved && NOMINEES.some((n) => n.id === saved.id)) {
         setBallot(saved);
-        setCounts((c) => ({ ...c, [saved.id]: c[saved.id] + 1 }));
+        setCounts((c) => ({ ...c, [saved.id]: BASE[saved.id] + 1 })); // idempotent under StrictMode's double effect
       }
     } catch {
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage blocked */ }
     }
   }, []);
 
@@ -88,7 +88,7 @@ export function useRace() {
     if (ballot || closed) return null;
     const at = Date.now();
     const next = { id, at, serial: receiptSerial(NOMINEES.findIndex((n) => n.id === id), at) };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* blocked or full: the vote still counts this session */ }
     setBallot(next);
     record(id, { ru: "", en: "" }, true);
     return next;
@@ -96,7 +96,7 @@ export function useRace() {
 
   const withdraw = useCallback(() => {
     if (!ballot || closed) return;
-    localStorage.removeItem(STORAGE_KEY);
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage blocked */ }
     setCounts((c) => ({ ...c, [ballot.id]: c[ballot.id] - 1 }));
     setFeed((f) => f.filter((x) => !x.mine));
     setBallot(null);

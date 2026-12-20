@@ -1,473 +1,402 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T08:06:07+00:00",
+  "generatedAt": "2026-12-20T13:19:12+00:00",
   "title": "Design System: People's Choice · Founders League Awards 2026",
   "extensions": {
     "colorMeta": {
-      "security-paper": {
+      "space-0": {
         "role": "neutral",
-        "displayName": "Security Paper",
-        "canonical": "#eef2ee",
+        "displayName": "Space 0",
+        "canonical": "#030814",
         "tonalRamp": [
-          "#090c09",
-          "#232623",
-          "#404340",
-          "#5f625f",
-          "#808380",
-          "#a2a6a2",
-          "#c6cac6",
-          "#ecf0ec"
+          "#172036",
+          "#112c6f",
+          "#173e9b",
+          "#1e50c8",
+          "#3c6de2",
+          "#7195ea",
+          "#a6bcf2",
+          "#edf0f7"
         ]
       },
-      "paper-deep": {
+      "space-1": {
         "role": "neutral",
-        "displayName": "Deep Paper",
-        "canonical": "#e1e8e3",
+        "displayName": "Space 1",
+        "canonical": "#06142c",
         "tonalRamp": [
-          "#0a0c0b",
-          "#242624",
-          "#404341",
-          "#5f6260",
-          "#7f8480",
-          "#a1a7a3",
-          "#c5cbc6",
-          "#eaf0ec"
+          "#162236",
+          "#0f3370",
+          "#15479d",
+          "#1c5cca",
+          "#3a78e4",
+          "#6f9deb",
+          "#a5c2f3",
+          "#edf1f8"
         ]
       },
-      "slip-white": {
+      "space-2": {
         "role": "neutral",
-        "displayName": "Slip White",
-        "canonical": "#f9fbf9",
+        "displayName": "Space 2",
+        "canonical": "#0a2147",
         "tonalRamp": [
-          "#0a0c0a",
-          "#242524",
-          "#414241",
-          "#606260",
-          "#818381",
-          "#a4a5a4",
-          "#c8cac8",
-          "#edefed"
+          "#162236",
+          "#103470",
+          "#16499c",
+          "#1c5dc9",
+          "#3a7ae3",
+          "#709eeb",
+          "#a6c3f2",
+          "#edf1f8"
         ]
       },
-      "cobalt-ink": {
+      "space-3": {
+        "role": "neutral",
+        "displayName": "Space 3",
+        "canonical": "#10306a",
+        "tonalRamp": [
+          "#172236",
+          "#11326f",
+          "#17469b",
+          "#1e5ac7",
+          "#3c77e2",
+          "#719cea",
+          "#a6c1f2",
+          "#edf1f7"
+        ]
+      },
+      "cyan": {
         "role": "primary",
-        "displayName": "Cobalt Intaglio Ink",
-        "canonical": "#1f2f86",
+        "displayName": "Atmosphere Cyan",
+        "canonical": "#2fd4ff",
         "tonalRamp": [
-          "#04003c",
-          "#0f1665",
-          "#25378c",
-          "#445ba9",
-          "#677ec6",
-          "#8ca2e3",
-          "#b3c7ff",
-          "#dcedff"
+          "#11333b",
+          "#006580",
+          "#008eb2",
+          "#00b6e6",
+          "#1fd1ff",
+          "#5cddff",
+          "#99eaff",
+          "#ebf6f9"
         ]
       },
-      "cobalt-ink-soft": {
+      "cyan-lit": {
         "role": "primary",
-        "displayName": "Soft Cobalt",
-        "canonical": "#39468f",
+        "displayName": "Lit Cyan",
+        "canonical": "#6fe2ff",
         "tonalRamp": [
-          "#050130",
-          "#161c56",
-          "#2f3a7e",
-          "#4c5ba1",
-          "#6e7ebf",
-          "#92a2dd",
-          "#b8c7fc",
-          "#e0edff"
+          "#11333b",
+          "#006680",
+          "#008fb2",
+          "#00b7e6",
+          "#1fd2ff",
+          "#5cdeff",
+          "#99eaff",
+          "#ebf6f9"
         ]
       },
-      "cobalt-ink-deep": {
-        "role": "primary",
-        "displayName": "Deep Cobalt",
-        "canonical": "#16226a",
-        "tonalRamp": [
-          "#030038",
-          "#10195f",
-          "#2a3b7f",
-          "#4a5d9c",
-          "#6d80b9",
-          "#91a3d6",
-          "#b8c8f4",
-          "#e0eeff"
-        ]
-      },
-      "rule-line": {
-        "role": "primary",
-        "displayName": "Rule Line",
-        "canonical": "rgb(31 47 134 / 0.2)",
-        "tonalRamp": [
-          "#04003c",
-          "#0f1665",
-          "#25378c",
-          "#445ba9",
-          "#677ec6",
-          "#8ca2e3",
-          "#b3c7ff",
-          "#dcedff"
-        ]
-      },
-      "rule-line-strong": {
-        "role": "primary",
-        "displayName": "Rule Line Strong",
-        "canonical": "rgb(31 47 134 / 0.55)",
-        "tonalRamp": [
-          "#04003c",
-          "#0f1665",
-          "#25378c",
-          "#445ba9",
-          "#677ec6",
-          "#8ca2e3",
-          "#b3c7ff",
-          "#dcedff"
-        ]
-      },
-      "stamp-violet": {
+      "blue": {
         "role": "secondary",
-        "displayName": "Methyl-Violet Stamp",
-        "canonical": "#6c2fae",
+        "displayName": "Horizon Blue",
+        "canonical": "#1d6cff",
         "tonalRamp": [
-          "#18003a",
-          "#350062",
-          "#54188e",
-          "#753db7",
-          "#9466d4",
-          "#b58ef1",
-          "#d7b6ff",
-          "#fadeff"
+          "#11203b",
+          "#002d80",
+          "#003eb2",
+          "#0050e6",
+          "#1f6dff",
+          "#5c95ff",
+          "#99bdff",
+          "#ebf0f9"
         ]
       },
-      "plate-cobalt": {
+      "ice": {
         "role": "neutral",
-        "displayName": "Cobalt Plate",
-        "canonical": "#172263",
+        "displayName": "Ice",
+        "canonical": "#eaf6ff",
         "tonalRamp": [
-          "#030034",
-          "#121b5a",
-          "#2d3c79",
-          "#4d5e97",
-          "#6f80b4",
-          "#94a3d2",
-          "#bac8f0",
-          "#e2eeff"
+          "#11293b",
+          "#004980",
+          "#0066b2",
+          "#0083e6",
+          "#1f9fff",
+          "#5cb9ff",
+          "#99d3ff",
+          "#ebf3f9"
         ]
       },
-      "plate-raised": {
+      "text-2": {
         "role": "neutral",
-        "displayName": "Raised Plate",
-        "canonical": "#22307d",
+        "displayName": "Mist",
+        "canonical": "#9fb3d1",
         "tonalRamp": [
-          "#040037",
-          "#12195e",
-          "#293985",
-          "#495ca2",
-          "#6b7fbf",
-          "#90a3dc",
-          "#b6c8fa",
-          "#dfedff"
+          "#1f252e",
+          "#293b56",
+          "#3a5379",
+          "#4a6b9b",
+          "#6787b6",
+          "#91a8ca",
+          "#bac8de",
+          "#f0f2f5"
         ]
       },
-      "on-plate": {
+      "text-3": {
         "role": "neutral",
-        "displayName": "On Plate",
-        "canonical": "#e8ecf8",
+        "displayName": "Dim Mist",
+        "canonical": "#7a90b3",
         "tonalRamp": [
-          "#0a0b0d",
-          "#242528",
-          "#404246",
-          "#5f6167",
-          "#80828a",
-          "#a2a5ae",
-          "#c5c9d3",
-          "#eaeefa"
+          "#21252c",
+          "#2e3c51",
+          "#415472",
+          "#536c92",
+          "#7088ad",
+          "#97a8c4",
+          "#bec9da",
+          "#f0f2f4"
         ]
       },
-      "on-plate-soft": {
+      "line": {
         "role": "neutral",
-        "displayName": "Soft On Plate",
-        "canonical": "#b4bde8",
-        "tonalRamp": [
-          "#080a16",
-          "#212434",
-          "#3c4056",
-          "#5a5f7b",
-          "#7980a1",
-          "#9ba3c9",
-          "#bec7f1",
-          "#e4ecff"
-        ]
+        "displayName": "Hairline",
+        "canonical": "rgba(120, 190, 255, 0.16)"
       },
-      "stamp-on-plate": {
-        "role": "secondary",
-        "displayName": "Stamp on Plate",
-        "canonical": "#c9a6f2",
-        "tonalRamp": [
-          "#10051b",
-          "#2c1d3c",
-          "#4b3860",
-          "#6c5587",
-          "#8f74b0",
-          "#b494da",
-          "#d9b8ff",
-          "#fddfff"
-        ]
-      },
-      "tally-green": {
-        "role": "tertiary",
-        "displayName": "Tally Green",
-        "canonical": "#8fe3b3",
-        "tonalRamp": [
-          "#001005",
-          "#0b2c1b",
-          "#224c35",
-          "#3a6e51",
-          "#54926f",
-          "#6fb78e",
-          "#8cdeaf",
-          "#b7ffd6"
-        ]
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(120, 190, 255, 0.38)"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero title only; Archivo at width 125."
+        "purpose": "Hero \"People's Choice\" only."
+      },
+      "display-awards": {
+        "displayName": "Display Awards",
+        "purpose": "\"AWARDS 2026\" line; AWARDS in italic 900 cyan."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section titles: ballot, count, rules."
+        "purpose": "Section h2, uppercase."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Nominee names on slips and the nominee sheet."
+        "purpose": "Nominee names on cards."
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "Vote totals, ranks, counter wheels; Archivo at width 100, tabular."
+        "purpose": "Countdown digits and vote counts, tabular."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading text."
+        "purpose": "Reading text, Onest with tabular numerals."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase ballot fields: slip stubs, counter units, fact labels."
-      },
-      "microtext": {
-        "displayName": "Microtext",
-        "purpose": "Decorative security line under the masthead; aria-hidden."
+        "purpose": "Buttons, lockup, vote mark, receipt and panel headings, uppercase."
       }
     },
     "shadows": [
       {
-        "name": "slip-rest",
-        "value": "0 1px 0 rgb(31 47 134 / 0.08), 0 18px 32px -26px rgb(23 34 99 / 0.5)",
-        "purpose": "Resting slip."
+        "name": "cyan-lift",
+        "value": "0 10px 30px -12px rgba(47, 212, 255, 0.7)",
+        "purpose": "Primary button."
       },
       {
-        "name": "slip-hover",
-        "value": "0 1px 0 rgb(31 47 134 / 0.1), 0 26px 40px -26px rgb(23 34 99 / 0.6)",
-        "purpose": "Hovered slip, with a 2px lift."
+        "name": "card-hover",
+        "value": "0 30px 60px -30px rgba(0, 0, 0, 0.8)",
+        "purpose": "Card under the pointer."
       },
       {
-        "name": "podium",
-        "value": "0 18px 40px -24px rgb(23 34 99 / 0.45)",
-        "purpose": "Podium sheet over the seal."
+        "name": "chosen-card",
+        "value": "0 0 0 1px #2fd4ff, 0 24px 60px -28px rgba(47, 212, 255, 0.55)",
+        "purpose": "The card the visitor voted for."
       },
       {
-        "name": "ink-button-hover",
-        "value": "0 10px 22px -12px rgb(23 34 99 / 0.7)",
-        "purpose": "Ink button hover."
+        "name": "floating-panel",
+        "value": "0 24px 60px -20px rgba(0, 0, 0, 0.9)",
+        "purpose": "Receipt toast and compare tray."
       },
       {
-        "name": "receipt",
-        "value": "0 24px 48px -20px rgb(10 16 60 / 0.6)",
-        "purpose": "Floating receipt bar."
+        "name": "glass-glow",
+        "value": "drop-shadow(0 2px 8px rgba(47, 212, 255, 0.6))",
+        "purpose": "F on the vote mark (filter)."
       },
       {
-        "name": "counter-frame",
-        "value": "inset 0 0 0 3px #f9fbf9, inset 0 0 0 4px rgb(31 47 134 / 0.2)",
-        "purpose": "Double printed frame of the countdown counter."
-      },
-      {
-        "name": "focus-halo",
-        "value": "0 0 0 3px rgb(108 47 174 / 0.25)",
-        "purpose": "Search field focus."
+        "name": "masthead-blur",
+        "value": "backdrop-filter: saturate(140%) blur(12px)",
+        "purpose": "Sticky masthead only."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Default ease for lifts, slides, bar growth and row reordering."
+        "purpose": "All entrances, card tilt, tally bars, board reordering."
       },
       {
-        "name": "vote-hold",
+        "name": "hold-to-vote",
         "value": "650ms linear",
-        "purpose": "Hold-to-stamp fill duration."
+        "purpose": "Vote fill sweep while held."
       },
       {
-        "name": "stamp-in",
-        "value": "0.5s cubic-bezier(0.22, 0.8, 0.3, 1)",
-        "purpose": "Stamp lands from 2.2x scale with blur."
+        "name": "cast-pulse",
+        "value": "1.1s ease-out",
+        "purpose": "One expanding cyan ring on the voted card."
       },
       {
-        "name": "slip-press",
-        "value": "0.45s",
-        "purpose": "Slip dips 3px when stamped."
+        "name": "vote-mark",
+        "value": "0.9s wipe + 1.1s single sweep",
+        "purpose": "Vote mark entrance, then still."
       },
       {
-        "name": "row-reorder",
-        "value": "0.75s",
-        "purpose": "Count rows slide to new rank on a 76px pitch."
-      },
-      {
-        "name": "bar-grow",
-        "value": "0.8s",
-        "purpose": "Vote share bars."
-      },
-      {
-        "name": "seal-spin",
-        "value": "240s linear infinite",
-        "purpose": "Hero guilloche rotation."
+        "name": "slant",
+        "value": "skewX(-14deg)",
+        "purpose": "Brand parallelogram on buttons, counters, rank tags."
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "All animation collapses under prefers-reduced-motion; the vote hold keeps its timing."
+        "value": "animations and transitions to 0.01ms; card tilt off; 3D renders on demand",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
-        "name": "plate-stack",
-        "value": "1080px"
-      },
-      {
-        "name": "hero-stack",
-        "value": "900px"
+        "name": "phone-compare",
+        "value": "639px"
       },
       {
         "name": "phone",
-        "value": "640px"
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "1020px"
+      },
+      {
+        "name": "wrap",
+        "value": "1240px"
       }
     ]
   },
   "components": [
     {
-      "name": "Ink Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Primary action, printed as a solid cobalt block.",
-      "html": "<a class=\"ds-btn-ink\" href=\"#ballot\">Cast your vote</a>",
-      "css": ".ds-btn-ink{font-family:var(--text, 'Public Sans', system-ui, sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:2px;background:#1f2f86;color:#eef2ee;border:1.5px solid #1f2f86;font-weight:650;letter-spacing:.01em;text-decoration:none;transition:background-color .2s,box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-btn-ink:hover{background:#16226a;box-shadow:0 10px 22px -12px rgb(23 34 99/.7);transform:translateY(-1px)}.ds-btn-ink:active{transform:none;box-shadow:none}.ds-btn-ink:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+      "refersTo": "button-primary",
+      "description": "The one cyan action per region, cut on the brand slant.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Vote now</button>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.5rem;border:0;background:none;font:800 .86rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--ease-out)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;transition:background .2s,border-color .2s}.ds-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.ds-btn:active{transform:translateY(1px)}.ds-btn-primary{color:var(--space-0)}.ds-btn-primary::before{background:var(--cyan);box-shadow:0 10px 30px -12px rgba(47,212,255,.7)}.ds-btn-primary:hover::before{background:#6fe2ff}"
     },
     {
       "name": "Line Button",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secondary action with a strong ink rule.",
-      "html": "<a class=\"ds-btn-line\" href=\"#count\">Watch the count</a>",
-      "css": ".ds-btn-line{font-family:var(--text, 'Public Sans', system-ui, sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:2px;background:transparent;color:#1f2f86;border:1.5px solid rgb(31 47 134/.55);font-weight:650;text-decoration:none;transition:border-color .2s,background-color .2s}.ds-btn-line:hover{border-color:#1f2f86;background:rgb(31 47 134/.05)}.ds-btn-line:active{background:rgb(31 47 134/.1)}.ds-btn-line:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+      "description": "Secondary action beside a primary.",
+      "html": "<button class=\"ds-btn ds-btn-line\">Live count</button>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.5rem;border:0;background:none;font:800 .86rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--ease-out)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;transition:background .2s,border-color .2s}.ds-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.ds-btn:active{transform:translateY(1px)}.ds-btn-line{color:var(--ice)}.ds-btn-line::before{border:1px solid var(--line-strong);background:rgba(10,33,71,.35)}.ds-btn-line:hover::before{border-color:var(--cyan);background:rgba(47,212,255,.08)}"
     },
     {
       "name": "Vote Button",
-      "kind": "button",
-      "refersTo": "vote",
-      "description": "Hold to stamp: violet sweeps across while held; cast state turns violet.",
-      "html": "<div style=\"display:grid;gap:8px;width:260px\"><button class=\"ds-vote\"><span class=\"ds-vote-fill\"></span><span class=\"ds-vote-l\">Vote</span><span class=\"ds-vote-h\">hold to stamp</span></button><button class=\"ds-vote ds-vote-mine\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 6 9 17l-5-5\"/></svg>Your vote</button></div>",
-      "css": ".ds-vote{font-family:var(--text, 'Public Sans', system-ui, sans-serif);position:relative;overflow:hidden;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1.5px solid #1f2f86;border-radius:2px;background:#1f2f86;color:#eef2ee;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background-color .2s}.ds-vote:hover{background:#16226a}.ds-vote-fill{position:absolute;inset:0;background:#6c2fae;transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}.ds-vote:active .ds-vote-fill{transform:scaleX(1);transition:transform .65s linear}.ds-vote-l,.ds-vote-h{position:relative}.ds-vote-h{font-size:.72rem;font-weight:500;opacity:.75}.ds-vote:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}.ds-vote-mine{background:rgb(108 47 174/.08);color:#6c2fae;border-color:#6c2fae}.ds-vote-mine:hover{background:rgb(108 47 174/.14)}"
+      "kind": "custom",
+      "refersTo": "vote-button",
+      "description": "Hold to cast; an ice fill sweeps across the cyan parallelogram.",
+      "html": "<button class=\"ds-btn ds-vote\"><span class=\"ds-vote-fill\"></span><span>Vote</span><span class=\"ds-vote-hint\">hold</span></button>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.5rem;border:0;background:none;font:800 .86rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s var(--ease-out)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;transition:background .2s,border-color .2s}.ds-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.ds-btn:active{transform:translateY(1px)}.ds-vote{color:var(--space-0);min-width:8rem;flex-direction:column;gap:.25rem}.ds-vote::before{background:var(--cyan)}.ds-vote:hover::before{background:#6fe2ff}.ds-vote-fill{position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant)) scaleX(0);transform-origin:left;background:var(--ice);border-radius:3px}.ds-vote:active .ds-vote-fill{transform:skewX(var(--slant)) scaleX(1);transition:transform .65s linear}.ds-vote-hint{font:500 .66rem/1 var(--text);letter-spacing:.06em;opacity:.75}"
     },
     {
-      "name": "Category Chip",
+      "name": "Filter Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filter tags; pressed fills with ink.",
-      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\">Climate</button><button class=\"ds-chip\">Health</button></div>",
-      "css": ".ds-chip{font-family:var(--text, 'Public Sans', system-ui, sans-serif);min-height:40px;padding:.35rem .85rem;border-radius:2px;border:1.5px solid rgb(31 47 134/.2);background:transparent;color:#1f2f86;font-size:.9rem;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-chip:hover{border-color:#1f2f86}.ds-chip[aria-pressed=true]{background:#1f2f86;color:#eef2ee;border-color:#1f2f86}.ds-chip:focus-visible{outline:2px solid #6c2fae;outline-offset:3px}"
+      "description": "Nomination filter; active fills cyan.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">AI &amp; Technology</button></div>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-chips{display:flex;gap:.5rem;font-family:var(--text)}.ds-chip{min-height:40px;padding:0 .95rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text-2);font:400 .9rem var(--text);cursor:pointer;transition:color .2s,border-color .2s,background .2s}.ds-chip:hover{color:var(--ice);border-color:var(--line-strong)}.ds-chip[aria-pressed=true]{color:var(--space-0);background:var(--cyan);border-color:var(--cyan);font-weight:600}.ds-chip:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}"
     },
     {
-      "name": "Search Field",
+      "name": "Search",
       "kind": "input",
       "refersTo": "search-input",
-      "description": "Slip-white field with violet caret and halo on focus.",
-      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Search founders or companies\">",
-      "css": ".ds-search{font-family:var(--text, 'Public Sans', system-ui, sans-serif);width:320px;height:46px;padding:0 1rem;border:1.5px solid rgb(31 47 134/.55);border-radius:2px;background:#f9fbf9;color:#1f2f86;caret-color:#6c2fae;font-size:1rem;transition:border-color .2s}.ds-search::placeholder{color:#5a669f}.ds-search:hover{border-color:#1f2f86}.ds-search:focus,.ds-search:focus-visible{outline:none;border-color:#1f2f86;box-shadow:0 0 0 3px rgb(108 47 174/.25)}"
+      "description": "Nominee search; cyan border on focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Name, company or city\"></label>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-search{display:flex;align-items:center;gap:.75rem;max-width:34rem;min-height:52px;padding:0 .9rem 0 1rem;border:1px solid var(--line-strong);border-radius:4px;background:rgba(6,20,44,.6);color:var(--text-2);transition:border-color .2s}.ds-search:focus-within{border-color:var(--cyan)}.ds-search input{flex:1;height:50px;border:0;background:none;outline:none;color:var(--ice);font:400 1rem var(--text);caret-color:var(--cyan)}.ds-search input::placeholder{color:var(--text-3)}"
     },
     {
-      "name": "Ballot Slip",
+      "name": "Nominee Card",
       "kind": "card",
-      "refersTo": "slip",
-      "description": "Numbered nominee slip with perforated stub and edge notches.",
-      "html": "<article class=\"ds-slip\"><header class=\"ds-stub\"><span>No. 01</span><span style=\"color:#39468f\">Climate</span><span style=\"margin-left:auto\">Leading</span></header><div class=\"ds-slip-body\"><div class=\"ds-portrait\">AO</div><h3 class=\"ds-slip-name\">Amara Okafor</h3><p class=\"ds-slip-co\">Founder, <strong>Tidewell</strong> · Lagos</p><p class=\"ds-slip-votes\"><strong>18,432</strong> votes</p><span class=\"ds-bar\"><span></span></span></div></article>",
-      "css": ".ds-slip{font-family:var(--text, 'Public Sans', system-ui, sans-serif);position:relative;width:300px;background:#f9fbf9;color:#1f2f86;border:1px solid rgb(31 47 134/.2);box-shadow:0 1px 0 rgb(31 47 134/.08),0 18px 32px -26px rgb(23 34 99/.5);transition:box-shadow .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}.ds-slip:hover{box-shadow:0 1px 0 rgb(31 47 134/.1),0 26px 40px -26px rgb(23 34 99/.6);transform:translateY(-2px)}.ds-slip::before,.ds-slip::after{content:'';position:absolute;top:calc(2.6rem - 7px);width:14px;height:14px;border-radius:50%;background:#eef2ee;border:1px solid rgb(31 47 134/.2)}.ds-slip::before{left:-8px;clip-path:inset(0 0 0 50%)}.ds-slip::after{right:-8px;clip-path:inset(0 50% 0 0)}.ds-stub{position:relative;display:flex;gap:.75rem;padding:.6rem 1rem .75rem;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ds-stub::after{content:'';position:absolute;left:10px;right:10px;bottom:-3px;height:6px;background:radial-gradient(circle,#e1e8e3 2.2px,transparent 2.6px) 0 50%/11px 6px repeat-x}.ds-slip-body{padding:.9rem 1rem 1rem}.ds-portrait{display:grid;place-items:center;aspect-ratio:4/3;background:#1f2f86;color:#eef2ee;font:800 3rem 'Archivo Variable',Archivo,sans-serif;font-stretch:125%}.ds-slip-name{margin:1rem 0 0;font:780 1.45rem/1.05 'Archivo Variable',Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}.ds-slip-co{margin:.35rem 0 0;font-size:.9rem;color:#39468f}.ds-slip-votes{margin:1rem 0 .3rem;font-size:.88rem;color:#39468f}.ds-slip-votes strong{font:750 1.35rem 'Archivo Variable',Archivo,sans-serif;color:#1f2f86;font-variant-numeric:tabular-nums}.ds-bar{display:block;height:4px;background:rgb(31 47 134/.2)}.ds-bar span{display:block;height:100%;width:100%;background:#1f2f86}"
+      "refersTo": "nominee-card",
+      "description": "Portrait, slanted rank tag, name, nomination, tally bar and actions.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"><span class=\"ds-rank\">1</span></div><div class=\"ds-card-body\"><h3 class=\"ds-card-name\">Aruzhan Sadykova</h3><p class=\"ds-card-co\">Founder, <strong>Qadam AI</strong> · Almaty</p><p class=\"ds-card-cat\">AI &amp; Technology Innovation</p><div class=\"ds-bar\"><span style=\"transform:scaleX(.8)\"></span></div></div></article>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-card{width:300px;border:1px solid rgba(47,212,255,.4);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,var(--space-1),#050f22);color:var(--ice);font-family:var(--text);transition:border-color .25s,box-shadow .4s}.ds-card:hover{border-color:var(--line-strong);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}.ds-card-media{position:relative;aspect-ratio:5/4;background:radial-gradient(circle at 50% 30%,var(--space-3),var(--space-1))}.ds-rank{position:absolute;left:.9rem;top:.9rem;isolation:isolate;display:grid;place-items:center;min-width:2.6rem;height:2.1rem;font:italic 900 1.05rem/1 var(--display);color:var(--space-0)}.ds-rank::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;background:var(--cyan)}.ds-card-body{display:grid;gap:.55rem;padding:1rem 1.15rem 1.15rem}.ds-card-name{margin:0;font:800 1.35rem/1.15 var(--display);letter-spacing:-.01em}.ds-card-co{margin:0;color:var(--text-2);font-size:.88rem}.ds-card-co strong{color:var(--ice);font-weight:600}.ds-card-cat{margin:0;color:var(--cyan);font-size:.85rem}.ds-bar{height:4px;border-radius:2px;background:rgba(120,190,255,.12);overflow:hidden}.ds-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transform-origin:left}"
     },
     {
-      "name": "Numbering Counter",
+      "name": "Countdown",
       "kind": "custom",
-      "refersTo": "numeral",
-      "description": "Countdown set as numbering-machine wheels in a double-ruled frame.",
-      "html": "<div class=\"ds-counter\"><div class=\"ds-cg\"><span class=\"ds-cu\">Days</span><span class=\"ds-wh\">1</span></div><div class=\"ds-cg\"><span class=\"ds-cu\">&nbsp;</span><span class=\"ds-wh\">0</span></div><span class=\"ds-sep\">:</span><div class=\"ds-cg\"><span class=\"ds-cu\">Hours</span><span class=\"ds-wh\">0</span></div><div class=\"ds-cg\"><span class=\"ds-cu\">&nbsp;</span><span class=\"ds-wh\">7</span></div></div>",
-      "css": ".ds-counter{display:inline-flex;align-items:flex-end;gap:2px;padding:.55rem .8rem .6rem;background:#f9fbf9;border:1.5px solid #1f2f86;box-shadow:inset 0 0 0 3px #f9fbf9,inset 0 0 0 4px rgb(31 47 134/.2);color:#1f2f86}.ds-cg{display:grid;gap:.25rem}.ds-cu{font:700 .58rem 'Public Sans Variable','Public Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#39468f}.ds-wh{display:grid;place-items:center;width:1.55em;height:1.85em;font:750 1.9rem/1 'Archivo Variable',Archivo,sans-serif;color:#eef2ee;background:linear-gradient(#1f2f86,#2b3b96 48%,#1f2f86 52%,#16226a);border-radius:1px}.ds-sep{font:750 1.5rem/1.85 'Archivo Variable',Archivo,sans-serif;padding:0 .2rem}"
+      "refersTo": "",
+      "description": "Slanted tabular cells under a cyan label.",
+      "html": "<div class=\"ds-cd\"><p class=\"ds-cd-label\">Closes in</p><div class=\"ds-cd-row\"><span class=\"ds-cell\"><b>02</b><small>days</small></span><span class=\"ds-cell\"><b>14</b><small>hrs</small></span><span class=\"ds-cell\"><b>37</b><small>min</small></span></div></div>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-cd{display:grid;gap:.6rem;color:var(--ice);font-family:var(--text)}.ds-cd-label{margin:0;font:700 .75rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}.ds-cd-row{display:flex;gap:.5rem}.ds-cell{position:relative;isolation:isolate;display:grid;justify-items:center;min-width:4.4rem;padding:.55rem .6rem .5rem}.ds-cell::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;background:linear-gradient(180deg,rgba(16,48,106,.75),rgba(6,20,44,.75));border:1px solid var(--line)}.ds-cell b{font:800 2rem/1 var(--display);font-variant-numeric:tabular-nums}.ds-cell small{margin-top:.3rem;font-size:.72rem;color:var(--text-2)}"
     },
     {
-      "name": "Count Row",
+      "name": "Vote Mark",
       "kind": "custom",
-      "refersTo": "count-row",
-      "description": "Standing on the cobalt plate; podium rows invert.",
-      "html": "<ol class=\"ds-plate\"><li class=\"ds-row ds-row-podium\"><span class=\"ds-rank\">1</span><span class=\"ds-who\">Amara Okafor<small>Tidewell</small></span><span class=\"ds-n\">18,432</span></li><li class=\"ds-row\"><span class=\"ds-rank\">4</span><span class=\"ds-who\">Lukas Brenner<small>Ledgerline <em>· your vote</em></small></span><span class=\"ds-n\">15,904</span></li></ol>",
-      "css": ".ds-plate{font-family:var(--text, 'Public Sans', system-ui, sans-serif);list-style:none;margin:0;padding:1rem;display:grid;gap:8px;width:420px;background:#172263;color:#e8ecf8}.ds-row{display:grid;grid-template-columns:2.4rem 1fr auto;align-items:center;gap:.9rem;height:68px;padding:0 1rem;background:#22307d;border:1px solid rgb(180 189 232/.18);border-radius:2px;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-row:hover{background:#2a3990;border-color:rgb(180 189 232/.45)}.ds-row-podium,.ds-row-podium:hover{background:#e8ecf8;color:#172263;border-color:#e8ecf8}.ds-rank{font:850 1.6rem/1 'Archivo Variable',Archivo,sans-serif;font-stretch:125%}.ds-who{display:grid;font-weight:700;line-height:1.2}.ds-who small{font-weight:400;font-size:.82rem;color:#b4bde8}.ds-row-podium .ds-who small{color:#39468f}.ds-who em{font-style:normal;font-weight:650;color:#c9a6f2}.ds-n{font:750 1.15rem 'Archivo Variable',Archivo,sans-serif;font-variant-numeric:tabular-nums}"
+      "refersTo": "",
+      "description": "The authored confirmation: lit F, cyan label, receipt serial.",
+      "html": "<div class=\"ds-votemark\"><svg viewBox=\"0 0 100 64\" width=\"42\" aria-hidden=\"true\"><path d=\"M24 0H100L93.5 14H36.5L20.5 50H2Z\" fill=\"currentColor\"/><path d=\"M35 22H86L80 35H29Z\" fill=\"#2fd4ff\"/></svg><span class=\"ds-vm-text\"><strong>Vote cast</strong><span>FL-26-0412</span></span></div>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-votemark{display:flex;align-items:center;gap:.75rem;padding:.6rem .8rem;border:1px solid rgba(47,212,255,.45);border-radius:4px;background:linear-gradient(100deg,rgba(47,212,255,.16),rgba(29,108,255,.06) 60%,transparent);color:var(--ice);font-family:var(--text)}.ds-votemark svg{flex:none;filter:drop-shadow(0 2px 8px rgba(47,212,255,.6))}.ds-vm-text{display:grid;line-height:1.25}.ds-vm-text strong{font:800 .8rem/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}.ds-vm-text span{font-size:.8rem;color:var(--text-2)}"
+    },
+    {
+      "name": "Masthead Lockup",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "F mark with the stacked FOUNDERS LEAGUE wordmark.",
+      "html": "<a class=\"ds-lockup\" href=\"#\"><svg viewBox=\"0 0 100 64\" width=\"38\" aria-hidden=\"true\"><path d=\"M24 0H100L93.5 14H36.5L20.5 50H2Z\" fill=\"currentColor\"/><path d=\"M35 22H86L80 35H29Z\" fill=\"#2fd4ff\"/></svg><span class=\"ds-lw\"><span>Founders</span><span>League</span></span></a>",
+      "css": ":root{--space-0:#030814;--space-1:#06142c;--space-2:#0a2147;--space-3:#10306a;--cyan:#2fd4ff;--blue:#1d6cff;--ice:#eaf6ff;--text-2:#9fb3d1;--text-3:#7a90b3;--line:rgba(120,190,255,.16);--line-strong:rgba(120,190,255,.38);--display:'Montserrat Variable','Montserrat',sans-serif;--text:'Onest Variable','Onest',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--slant:-14deg}.ds-lockup{display:inline-flex;align-items:center;gap:.6rem;color:var(--ice);text-decoration:none}.ds-lockup:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.ds-lw{display:grid;gap:.2em;font:800 .8rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase}"
     }
   ],
   "narrative": {
-    "northStar": "The Official Ballot",
-    "overview": "The page is a public ballot printed on security paper. A pale grey-green ground carries hairline fibres, guilloche rosettes and a microtext rule; one cobalt intaglio ink does all the reading work; and a single violet stamp ink marks the act of voting. Every nominee is a numbered slip with a perforated stub, the countdown is a numbering-machine counter, and the live count is printed in reverse on a cobalt plate. The vote is not a click on a card but a stamp pressed onto a slip, which then leaves a serial-numbered receipt.\n\nThe world refuses the awards-show default: no black, no gold, no glossy photo grid, no cream \"premium\" paper. Portraits are pressed into ink as duotones, so twelve different photographs read as one printed sheet. Decoration exists only where security printing would put it (rosettes, wave bands, microtext, perforations), and it stays at hairline weight so type and numbers win.",
+    "northStar": "The Awards Night in Orbit",
+    "overview": "The page is the Founders League Awards gala staged above a lit planet horizon. Everything sits in deep space navy; the only light source with a colour is the cyan of the F mark's middle bar, and it is spent on what the visitor should do or read next: the vote, the leader, the time left. A real WebGL crystal trophy carrying the F turns above the planet arc, so the hero is an object, not a photograph or an illustration.\n\nThe brand's geometry does the decorating. The F is two italic parallelograms, so the system cuts its actions, counters, rank tags and accent rules on the same slant (skewX(-14deg)). Glass belongs only where the brand itself uses crystal: the trophy and the vote mark. Panels are flat navy with hairline cyan-tinted rules, never frosted glass cards.\n\nThe world refuses the generic dark award template (gold, laurels, a glossy photo grid) and the ballot-on-security-paper world it replaced.",
     "keyCharacteristics": [
-      "Cool security-paper ground with crossing hairline fibres; never cream, never white.",
-      "One ink (cobalt) for type, rules, buttons and portraits; violet appears only as stamp ink.",
-      "Wide Archivo display against plain Public Sans reading text; all numbers tabular.",
-      "Square, printed edges (2px corners), 1 to 1.5px ink rules, perforations instead of card chrome.",
-      "One reversed section: the count, set on a cobalt plate."
+      "Space navy ground (#030814 to #10306a), one cyan accent, ice-white type.",
+      "Montserrat heavy uppercase display with an italic cyan \"AWARDS\"; Onest for reading; tabular numerals everywhere.",
+      "Parallelogram cuts from the F mark on buttons, counters, rank tags and accent bars.",
+      "A real-time 3D crystal trophy over a planet horizon and Almaty ridge, with a static SVG fallback.",
+      "Hairline rules and tonal navy layering; shadow only as cyan glow or deep ambient drop."
     ],
     "rules": [
       {
-        "name": "The Stamp Ink Rule",
-        "body": "Violet means the voter's own hand: casting, confirming, having voted, and the focus or caret mark that shows where that hand is. It never decorates, never labels a category, and never marks a leader.",
+        "name": "The One Light Rule",
+        "body": "Cyan is the only accent. If a second hue appears, it must be a shade of the navy-to-blue sky, and it never carries meaning alone.",
         "section": "colors"
       },
       {
-        "name": "The One Ink Rule",
-        "body": "Every non-vote element prints in cobalt or a tint of it; a new hue needs a printing reason, and the only one granted so far is tally green on the plate.",
+        "name": "The F Bar Rule",
+        "body": "The cyan fill marks the single next action or the current winner in a region. Two cyan-filled buttons never sit side by side; the secondary action is the line button.",
         "section": "colors"
       },
       {
-        "name": "The Two Widths Rule",
-        "body": "Archivo is wide (125) for words and normal (100) for numbers; never set reading text in Archivo or headings in Public Sans.",
+        "name": "The Italic Is the Brand Rule",
+        "body": "Italic is reserved for the brand's slanted voice: \"AWARDS\", rank numerals and monograms. Body copy is never italic.",
         "section": "typography"
       },
       {
-        "name": "The Paper Shadow Rule",
-        "body": "Shadows are long, soft, negative-spread and tinted cobalt; they suggest a sheet lying on a sheet, never a floating card.",
+        "name": "The Crystal Only Rule",
+        "body": "Translucent, refractive surfaces appear only on the trophy and the vote mark. The masthead blurs the page behind it for legibility; no other panel uses backdrop blur.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do print every reading element in Cobalt Intaglio Ink (#1f2f86) or Soft Cobalt (#39468f) on Security Paper (#eef2ee) or Slip White (#f9fbf9).",
-      "Do reserve Methyl-Violet Stamp (#6c2fae) for casting, confirming and having voted, plus the focus ring, caret and selection.",
-      "Do set headings in Archivo at width 125 and numbers in Archivo at width 100 with tabular figures.",
-      "Do keep corners at 2px and borders at 1px or 1.5px ink rules.",
-      "Do press portraits into ink as duotones (grayscale image screened over cobalt) so the set reads as one print run.",
-      "Do keep guilloche, wave bands and microtext at hairline weight and aria-hidden.",
-      "Do confine Tally Green (#8fe3b3) to live-arrival marks on the cobalt plate."
+      "Do keep the ground in the navy steps (#030814, #06142c, #0a2147, #10306a) and the type in ice (#eaf6ff) and Mist (#9fb3d1).",
+      "Do spend cyan (#2fd4ff) on one action or one winner per region; hover to #6fe2ff.",
+      "Do cut actions and counters on the brand slant (skewX(-14deg) on a `::before`) so focus rings stay rectangular.",
+      "Do set titles and labels in Montserrat 800 to 900 uppercase and reading text in Onest with tabular numerals.",
+      "Do give every 3D or animated element a reduced-motion path and a static fallback."
     ],
     "donts": [
-      "Don't use black, gold, cream paper or full-colour glossy photography; that is the awards-show default this world refuses.",
-      "Don't use violet for categories, leaders, promotions or decoration.",
-      "Don't round cards or buttons beyond 2px or add glossy, glassy or neon effects.",
-      "Don't add hard offset shadows; shadows are soft, negative-spread and cobalt-tinted.",
-      "Don't put small uppercase kickers above headings; uppercase Label type belongs to ballot fields (stubs, units, fact labels) only.",
-      "Don't introduce colours outside the token set as raw hex in components."
+      "Don't introduce gold, laurels, a second accent colour or paper textures.",
+      "Don't use glassmorphism panels; crystal belongs to the trophy and the vote mark only.",
+      "Don't use hard offset shadows; depth is tonal layering, ambient drops or cyan glow.",
+      "Don't italicise body copy, or set display type in anything but Montserrat.",
+      "Don't present real people from the league's materials as nominees; demo data is labeled."
     ]
   }
 }

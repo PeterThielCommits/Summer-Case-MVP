@@ -5,31 +5,30 @@ import { useI18n } from "@/lib/i18n";
 
 const HOLD_MS = 650;
 
-type Props = { name: string; state: "open" | "mine" | "spent" | "closed"; onVote: () => void; onMine?: () => void; size?: "md" | "lg" };
+type Props = { id: string; name: string; state: "open" | "mine" | "spent" | "closed"; onVote: () => void; onMine?: () => void; size?: "md" | "lg" };
 
 /**
  * Press and hold to cast. A quick click (or Enter/Space) arms the button instead,
  * and a second activation within 4 s confirms, so keyboard and switch users get the same safety step.
  */
-export function VoteButton({ name, state, onVote, onMine, size = "md" }: Props) {
+export function VoteButton({ id, name, state, onVote, onMine, size = "md" }: Props) {
   const { t } = useI18n();
   const [armed, setArmed] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const disarm = useRef<ReturnType<typeof setTimeout>>(undefined);
   const fired = useRef(false);
 
-  useEffect(() => () => { clearTimeout(holdTimer.current); clearTimeout(disarm.current); }, []);
+  useEffect(() => () => clearTimeout(holdTimer.current), []);
 
   if (state === "mine") {
     return (
-      <button type="button" className={`vote vote-mine vote-${size}`} onClick={onMine}>
+      <button type="button" data-vote={id} className={`vote vote-mine vote-${size}`} onClick={onMine}>
         <Check size={18} aria-hidden="true" /> {t.yourVoteBtn}
       </button>
     );
   }
   if (state !== "open") {
-    return <button type="button" className={`vote vote-${size}`} disabled>{state === "closed" ? t.votingClosed : t.voteCast}</button>;
+    return <button type="button" data-vote={id} className={`vote vote-${size}`} disabled>{state === "closed" ? t.votingClosed : t.voteUsed}</button>;
   }
 
   const fire = () => { fired.current = true; setArmed(false); setHolding(false); onVote(); };
@@ -38,6 +37,7 @@ export function VoteButton({ name, state, onVote, onMine, size = "md" }: Props) 
   return (
     <button
       type="button"
+      data-vote={id}
       className={`vote vote-${size} ${armed ? "is-armed" : ""} ${holding ? "is-holding" : ""}`}
       style={{ "--hold": `${HOLD_MS}ms` } as React.CSSProperties}
       aria-label={armed ? t.confirmAria(name) : t.voteAria(name)}
@@ -51,12 +51,12 @@ export function VoteButton({ name, state, onVote, onMine, size = "md" }: Props) 
       onPointerLeave={stop}
       onPointerCancel={stop}
       onContextMenu={(e) => e.preventDefault()}
+      onBlur={() => setArmed(false)}
+      onKeyDown={(e) => { if (e.key === "Escape" && armed) { e.preventDefault(); e.stopPropagation(); setArmed(false); } }}
       onClick={() => {
         if (fired.current) { fired.current = false; return; }
         if (armed) return fire();
-        setArmed(true);
-        clearTimeout(disarm.current);
-        disarm.current = setTimeout(() => setArmed(false), 4000);
+        setArmed(true); // stays armed until blur or Escape: no time limit (WCAG 2.2.1)
       }}
     >
       <span className="vote-fill" aria-hidden="true" />

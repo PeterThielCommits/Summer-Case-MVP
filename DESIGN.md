@@ -1,263 +1,264 @@
 ---
 name: People's Choice · Founders League Awards 2026
-description: The public vote, printed as an official ballot on security paper.
+description: The public vote for the Founders League Awards, held as an awards night in orbit.
 colors:
-  security-paper: "#eef2ee"
-  paper-deep: "#e1e8e3"
-  slip-white: "#f9fbf9"
-  cobalt-ink: "#1f2f86"
-  cobalt-ink-soft: "#39468f"
-  cobalt-ink-deep: "#16226a"
-  rule-line: "rgb(31 47 134 / 0.2)"
-  rule-line-strong: "rgb(31 47 134 / 0.55)"
-  stamp-violet: "#6c2fae"
-  plate-cobalt: "#172263"
-  plate-raised: "#22307d"
-  on-plate: "#e8ecf8"
-  on-plate-soft: "#b4bde8"
-  stamp-on-plate: "#c9a6f2"
-  tally-green: "#8fe3b3"
+  space-0: "#030814"
+  space-1: "#06142c"
+  space-2: "#0a2147"
+  space-3: "#10306a"
+  cyan: "#2fd4ff"
+  cyan-lit: "#6fe2ff"
+  blue: "#1d6cff"
+  ice: "#eaf6ff"
+  text-2: "#9fb3d1"
+  text-3: "#7a90b3"
+  line: "rgba(120, 190, 255, 0.16)"
+  line-strong: "rgba(120, 190, 255, 0.38)"
 typography:
   display:
-    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
-    fontSize: "clamp(3.4rem, 10.5vw, 6rem)"
-    fontWeight: 820
-    lineHeight: 0.88
-    letterSpacing: "-0.035em"
-    fontVariation: "'wdth' 125"
-  headline:
-    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2.1rem, 5.5vw, 3.4rem)"
-    fontWeight: 780
-    lineHeight: 0.95
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "clamp(2.9rem, 7.2vw, 5.9rem)"
+    fontWeight: 900
+    lineHeight: 0.9
     letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 125"
-  title:
-    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
-    fontSize: "1.45rem"
-    fontWeight: 780
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 125"
-  numeral:
-    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
-    fontSize: "1.35rem"
-    fontWeight: 750
+  display-awards:
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "clamp(1.6rem, 3.6vw, 2.9rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "0.02em"
+  headline:
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "clamp(2rem, 4.4vw, 3.2rem)"
+    fontWeight: 900
     lineHeight: 1
-    fontVariation: "'wdth' 100"
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
+  numeral:
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "clamp(1.7rem, 3vw, 2.3rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.01em"
     fontFeature: "'tnum'"
   body:
-    fontFamily: "Public Sans Variable, Public Sans, system-ui, sans-serif"
+    fontFamily: "Onest Variable, Onest, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "'tnum'"
   label:
-    fontFamily: "Public Sans Variable, Public Sans, system-ui, sans-serif"
-    fontSize: "0.74rem"
-    fontWeight: 700
+    fontFamily: "Montserrat Variable, Montserrat, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "0.1em"
-  microtext:
-    fontFamily: "Public Sans Variable, Public Sans, system-ui, sans-serif"
-    fontSize: "7px"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.32em"
 rounded:
-  hair: "2px"
-  portrait: "50%"
+  r: "4px"
+  r-lg: "8px"
+  slant-corner: "3px"
+  pill: "999px"
 spacing:
-  gutter: "clamp(1rem, 3vw, 2rem)"
-  section: "clamp(3.5rem, 7vw, 6rem)"
-  slip-gap: "clamp(1rem, 2vw, 1.75rem)"
-  container: "1320px"
-  masthead: "60px"
+  pad: "clamp(1rem, 4vw, 2.5rem)"
+  wrap: "1240px"
+  mast-h: "64px"
+  section: "clamp(4rem, 9vw, 7rem)"
+  touch: "44px"
 components:
-  button-ink:
-    backgroundColor: "{colors.cobalt-ink}"
-    textColor: "{colors.security-paper}"
-    rounded: "{rounded.hair}"
-    padding: "0.7rem 1.35rem"
+  button-primary:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.space-0}"
+    typography: "{typography.label}"
+    rounded: "{rounded.slant-corner}"
+    padding: "0 1.5rem"
     height: "48px"
-  button-ink-hover:
-    backgroundColor: "{colors.cobalt-ink-deep}"
+  button-primary-hover:
+    backgroundColor: "{colors.cyan-lit}"
   button-line:
-    backgroundColor: "transparent"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.hair}"
-    padding: "0.7rem 1.35rem"
+    backgroundColor: "rgba(10, 33, 71, 0.35)"
+    textColor: "{colors.ice}"
+    typography: "{typography.label}"
+    rounded: "{rounded.slant-corner}"
+    padding: "0 1.5rem"
     height: "48px"
-  vote:
-    backgroundColor: "{colors.cobalt-ink}"
-    textColor: "{colors.security-paper}"
-    rounded: "{rounded.hair}"
-    height: "44px"
-  vote-armed:
-    backgroundColor: "{colors.stamp-violet}"
-    textColor: "{colors.security-paper}"
-  vote-mine:
-    backgroundColor: "rgb(108 47 174 / 0.08)"
-    textColor: "{colors.stamp-violet}"
+  vote-button:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.space-0}"
+    typography: "{typography.label}"
+    rounded: "{rounded.slant-corner}"
+    padding: "0 1.25rem"
+    height: "48px"
+  vote-button-armed:
+    backgroundColor: "{colors.ice}"
+    textColor: "{colors.space-0}"
+  vote-button-mine:
+    backgroundColor: "rgba(47, 212, 255, 0.1)"
+    textColor: "{colors.cyan}"
   chip:
     backgroundColor: "transparent"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.hair}"
-    padding: "0.35rem 0.85rem"
+    textColor: "{colors.text-2}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.95rem"
     height: "40px"
-  chip-pressed:
-    backgroundColor: "{colors.cobalt-ink}"
-    textColor: "{colors.security-paper}"
+  chip-active:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.space-0}"
+  nominee-card:
+    backgroundColor: "{colors.space-1}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.r-lg}"
+    padding: "1rem 1.15rem 1.15rem"
   search-input:
-    backgroundColor: "{colors.slip-white}"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.hair}"
-    padding: "0 2.6rem"
-    height: "46px"
-  slip:
-    backgroundColor: "{colors.slip-white}"
-    textColor: "{colors.cobalt-ink}"
-    typography: "{typography.title}"
-  count-row:
-    backgroundColor: "{colors.plate-raised}"
-    textColor: "{colors.on-plate}"
-    rounded: "{rounded.hair}"
-    height: "68px"
-  count-row-podium:
-    backgroundColor: "{colors.on-plate}"
-    textColor: "{colors.plate-cobalt}"
+    backgroundColor: "rgba(6, 20, 44, 0.6)"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.r}"
+    padding: "0 0.9rem 0 1rem"
+    height: "52px"
+  icon-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-2}"
+    rounded: "{rounded.r}"
+    size: "44px"
 ---
 
 # Design System: People's Choice · Founders League Awards 2026
 
 ## Overview
 
-**Creative North Star: "The Official Ballot"**
+**Creative North Star: "The Awards Night in Orbit"**
 
-The page is a public ballot printed on security paper. A pale grey-green ground carries hairline fibres, guilloche rosettes and a microtext rule; one cobalt intaglio ink does all the reading work; and a single violet stamp ink marks the act of voting. Every nominee is a numbered slip with a perforated stub, the countdown is a numbering-machine counter, and the live count is printed in reverse on a cobalt plate. The vote is not a click on a card but a stamp pressed onto a slip, which then leaves a serial-numbered receipt.
+The page is the Founders League Awards gala staged above a lit planet horizon. Everything sits in deep space navy; the only light source with a colour is the cyan of the F mark's middle bar, and it is spent on what the visitor should do or read next: the vote, the leader, the time left. A real WebGL crystal trophy carrying the F turns above the planet arc, so the hero is an object, not a photograph or an illustration.
 
-The world refuses the awards-show default: no black, no gold, no glossy photo grid, no cream "premium" paper. Portraits are pressed into ink as duotones, so twelve different photographs read as one printed sheet. Decoration exists only where security printing would put it (rosettes, wave bands, microtext, perforations), and it stays at hairline weight so type and numbers win.
+The brand's geometry does the decorating. The F is two italic parallelograms, so the system cuts its actions, counters, rank tags and accent rules on the same slant (skewX(-14deg)). Glass belongs only where the brand itself uses crystal: the trophy and the vote mark. Panels are flat navy with hairline cyan-tinted rules, never frosted glass cards.
+
+The world refuses the generic dark award template (gold, laurels, a glossy photo grid) and the ballot-on-security-paper world it replaced.
 
 **Key Characteristics:**
-- Cool security-paper ground with crossing hairline fibres; never cream, never white.
-- One ink (cobalt) for type, rules, buttons and portraits; violet appears only as stamp ink.
-- Wide Archivo display against plain Public Sans reading text; all numbers tabular.
-- Square, printed edges (2px corners), 1 to 1.5px ink rules, perforations instead of card chrome.
-- One reversed section: the count, set on a cobalt plate.
+- Space navy ground (#030814 to #10306a), one cyan accent, ice-white type.
+- Montserrat heavy uppercase display with an italic cyan "AWARDS"; Onest for reading; tabular numerals everywhere.
+- Parallelogram cuts from the F mark on buttons, counters, rank tags and accent bars.
+- A real-time 3D crystal trophy over a planet horizon and Almaty ridge, with a static SVG fallback.
+- Hairline rules and tonal navy layering; shadow only as cyan glow or deep ambient drop.
 
 ## Colors
 
-A two-ink print job on tinted security stock: cobalt for everything that is read, violet for everything that is voted.
+A night-sky palette: four steps of navy, one cyan with its lit hover, one deeper blue used only inside gradients, and ice white.
 
 ### Primary
-- **Cobalt Intaglio Ink** (#1f2f86): all text, rules, primary buttons, pressed chips, progress bars, the guilloche seal, and the duotone base under every portrait.
-- **Soft Cobalt** (#39468f): secondary text (leads, metadata, descriptions, captions).
-- **Deep Cobalt** (#16226a): hover state of ink buttons and the dark end of the counter wheels.
-- **Rule Lines** (rgb(31 47 134 / 0.2) and rgb(31 47 134 / 0.55)): hairline dividers and quiet borders; the strong variant for input and outline-button borders.
+- **Atmosphere Cyan** (#2fd4ff): the F mark's middle bar. Primary and vote buttons, active chips and pressed toggles, the leader's rank tag, countdown label, live dot, focus rings, selection, caret, vote mark and receipt headings.
+- **Lit Cyan** (#6fe2ff): hover state of cyan fills only.
 
 ### Secondary
-- **Methyl-Violet Stamp** (#6c2fae): the vote. Hold-to-stamp fill, armed vote button, the COUNTED stamp, the "your vote" state, the receipt serial, and the interaction marks that belong to the voter's hand (focus ring, text caret, selection).
-- **Stamp on Plate** (#c9a6f2): the same stamp ink lightened to read on the cobalt plate ("your vote" in the count and feed).
-
-### Tertiary
-- **Tally Green** (#8fe3b3): live arrivals on the plate only (the live dot, "+1" in the ballot feed, rank gains). Never on paper.
+- **Horizon Blue** (#1d6cff): never a fill on its own. It is the far end of the tally bar gradient (blue to cyan), the hero's bottom glow, the planet limb and the trophy base ring.
 
 ### Neutral
-- **Security Paper** (#eef2ee): page ground, with the fibre pattern laid over it.
-- **Deep Paper** (#e1e8e3): perforation holes.
-- **Slip White** (#f9fbf9): slips, the counter frame, the podium sheet, inputs and the nominee sheet.
-- **Cobalt Plate** (#172263) and **Raised Plate** (#22307d): the count section, the receipt bar, and rows on the plate.
-- **On Plate** (#e8ecf8) and **Soft On Plate** (#b4bde8): reversed type on the plate.
+- **Space 0** (#030814): page ground, text on cyan.
+- **Space 1** (#06142c): cards, sheets, dialogs, the compare tray.
+- **Space 2** (#0a2147): raised chips and the bottom of the 3D sky.
+- **Space 3** (#10306a): portrait backdrop, active segmented control, scrollbar.
+- **Ice** (#eaf6ff): primary text, the F mark's top bar and stem, the vote fill while holding.
+- **Mist** (#9fb3d1): secondary text, 8.6:1 on Space 1.
+- **Dim Mist** (#7a90b3): placeholders, disabled vote text, footnotes, 5.6:1 on Space 1.
+- **Hairline** (rgba(120, 190, 255, 0.16)) and **Hairline Strong** (rgba(120, 190, 255, 0.38)): every border and divider.
 
 ### Named Rules
-**The Stamp Ink Rule.** Violet means the voter's own hand: casting, confirming, having voted, and the focus or caret mark that shows where that hand is. It never decorates, never labels a category, and never marks a leader.
+**The One Light Rule.** Cyan is the only accent. If a second hue appears, it must be a shade of the navy-to-blue sky, and it never carries meaning alone.
 
-**The One Ink Rule.** Every non-vote element prints in cobalt or a tint of it; a new hue needs a printing reason, and the only one granted so far is tally green on the plate.
+**The F Bar Rule.** The cyan fill marks the single next action or the current winner in a region. Two cyan-filled buttons never sit side by side; the secondary action is the line button.
 
 ## Typography
 
-**Display Font:** Archivo Variable at width 125 (wide), with Archivo and system-ui fallbacks; heavy (750 to 850) and tightly tracked, like a ballot heading engraved across the sheet.
-**Body Font:** Public Sans Variable with system-ui fallback; civic, plain and legible at small sizes. Tabular numerals are on page-wide.
+**Display Font:** Montserrat Variable (with Montserrat, sans-serif), heavy weights 800 to 900, uppercase for titles and labels, italic 900 for "AWARDS", rank numbers and portrait monograms.
+**Body Font:** Onest Variable (with Onest, sans-serif), 400 to 600, with tabular numerals set on body.
 
 ### Hierarchy
-- **Display** (820, clamp(3.4rem, 10.5vw, 6rem), 0.88, -0.035em, wide): the hero title only.
-- **Headline** (780, clamp(2.1rem, 5.5vw, 3.4rem), 0.95, -0.03em, wide): section titles (ballot, count, rules).
-- **Title** (780, 1.45rem, 1.05, -0.02em, wide): nominee names on slips; the sheet name scales to clamp(1.9rem, 6vw, 2.5rem).
-- **Numeral** (750, 1.35rem, width 100): vote totals, counter wheels, ranks; display face at normal width so digits stay compact.
-- **Body** (400, 1rem, 1.55): reading text; leads run 1.05 to 1.2rem in Soft Cobalt, measure capped near 34rem.
-- **Label** (700, 0.74rem, 0.1em tracking, uppercase): slip stubs, counter units, fact labels; the printed form fields of the ballot.
-- **Microtext** (7px, 0.32em tracking, uppercase, 55% opacity): the repeating security line under the masthead; decorative and hidden from assistive tech.
+- **Display** (900, clamp(2.9rem, 7.2vw, 5.9rem), line-height 0.9, -0.03em, uppercase): "People's Choice" in the hero only.
+- **Display Awards** (800, clamp(1.6rem, 3.6vw, 2.9rem), +0.02em): "AWARDS 2026", with "AWARDS" in italic 900 cyan.
+- **Headline** (900, clamp(2rem, 4.4vw, 3.2rem), line-height 1, -0.02em, uppercase): section h2.
+- **Title** (800, 1.35rem, line-height 1.15): nominee names on cards; the sheet name runs 900 at clamp(1.6rem, 4vw, 2.3rem) in sentence case.
+- **Numeral** (800, clamp(1.7rem, 3vw, 2.3rem), tabular): countdown digits; vote counts use the same face at 1 to 1.5rem.
+- **Body** (400, 1rem, line-height 1.55): descriptions and notes, held to 65ch in sheets.
+- **Label** (800, 0.74 to 0.86rem, +0.08 to 0.14em, uppercase): buttons, lockup words, vote mark, receipt and panel headings.
 
 ### Named Rules
-**The Two Widths Rule.** Archivo is wide (125) for words and normal (100) for numbers; never set reading text in Archivo or headings in Public Sans.
+**The Italic Is the Brand Rule.** Italic is reserved for the brand's slanted voice: "AWARDS", rank numerals and monograms. Body copy is never italic.
 
 ## Layout
 
-Content sits in a 1320px container with fluid gutters (clamp(1rem, 3vw, 2rem)) and generous section padding (clamp(3.5rem, 7vw, 6rem)). The masthead is a sticky 60px bar (56px on phones); the ballot tools bar sticks beneath it on wider screens. The hero is a 1.15 : 0.85 two-column grid (title, counter, actions against the seal and podium) that stacks at 900px, where the seal moves behind the copy at 32% opacity. Slips fill an auto-fill grid with a 300px minimum and a clamp(1rem, 2vw, 1.75rem) gap; under 640px each slip becomes a compact row with a 92px portrait beside the name. The count is a board plus a 280px feed column, stacking at 1080px. Breakpoints: 1080px, 900px, 640px.
+A single centred column at 1240px max with fluid side padding (clamp(1rem, 4vw, 2.5rem)) and a 64px sticky masthead (58px under 760px). Sections open with clamp(4rem, 9vw, 7rem) of top space. The hero fills the first viewport: copy left (max 37rem), the 3D scene masked in from the right 62%, the top-three podium along the bottom edge. Nominee cards fill an auto grid of min 290px columns at a 1.25rem gap. The count section pairs the live board with a 300px feed.
+
+Breakpoints: 1020px (nav hides, count stacks) and 760px (phone: the trophy moves above the title at 44svh with a bottom mask, podium becomes a list, sheets and dialogs dock to the bottom edge; 639px for the compare tray and dialog). Interactive targets are at least 44px.
 
 ## Elevation & Depth
 
-Mostly flat print: depth comes from paper stock (slip white on security paper) and ink rules. Soft cobalt-tinted shadows lift paper objects that sit on the sheet.
+Depth comes from tonal navy layering and hairline rules first. Shadows are either a deep ambient drop on floating things or a cyan glow on lit things; there are no hard offset shadows. The 3D scene carries the real depth.
 
-**Shadow Vocabulary:**
-- `0 1px 0 rgb(31 47 134 / 0.08), 0 18px 32px -26px rgb(23 34 99 / 0.5)`: resting slip.
-- `0 1px 0 rgb(31 47 134 / 0.1), 0 26px 40px -26px rgb(23 34 99 / 0.6)`: hovered slip (with a 2px lift).
-- `0 18px 40px -24px rgb(23 34 99 / 0.45)`: podium sheet over the seal.
-- `0 10px 22px -12px rgb(23 34 99 / 0.7)`: ink button hover.
-- `0 24px 48px -20px rgb(10 16 60 / 0.6)`: floating receipt bar.
-- `inset 0 0 0 3px #f9fbf9, inset 0 0 0 4px rgb(31 47 134 / 0.2)`: the counter's double printed frame.
+### Shadow Vocabulary
+- **Cyan lift** (`0 10px 30px -12px rgba(47, 212, 255, 0.7)`): the primary button.
+- **Card hover** (`0 30px 60px -30px rgba(0, 0, 0, 0.8)`): a card under the pointer.
+- **Chosen card** (`0 0 0 1px #2fd4ff, 0 24px 60px -28px rgba(47, 212, 255, 0.55)`): the card the visitor voted for.
+- **Floating panel** (`0 24px 60px -20px rgba(0, 0, 0, 0.9)`): the receipt toast and compare tray.
+- **Glass glow** (`drop-shadow(0 2px 8px rgba(47, 212, 255, 0.6))`): the F on the vote mark.
 
 ### Named Rules
-**The Paper Shadow Rule.** Shadows are long, soft, negative-spread and tinted cobalt; they suggest a sheet lying on a sheet, never a floating card.
+**The Crystal Only Rule.** Translucent, refractive surfaces appear only on the trophy and the vote mark. The masthead blurs the page behind it for legibility; no other panel uses backdrop blur.
 
 ## Shapes
 
-Corners are printed, not rounded: 2px everywhere on buttons, inputs, chips, rows and focus rings. The only round forms are portraits in the podium, count and receipt (50%), the guilloche seal and the stamp. Borders are ink rules at 1px (hairline) or 1.5px (controls and framed objects). Slips carry a perforation line of 11px-pitch dots under the stub and half-circle notches cut into both edges at the tear line. Empty states use a dashed strong rule.
+Small, firm corners: 4px for inputs, icon buttons, counters and dialogs, 8px for cards, podium items and sheets, full pills for filter chips and the segmented control, circles for portraits in rows and the star toggle. The signature shape is the brand parallelogram: buttons, the vote button, countdown cells and rank tags draw their fill on a `::before` skewed to -14deg with 3px corners, so the hit area and focus ring stay rectangular. Accent bars (the compare tray tab, the share card rule) are parallelogram clips.
 
 ## Components
 
 ### Buttons
-Printed ink blocks. **Ink** (Cobalt fill, paper text, 1.5px ink border, 48px min height, weight 650) for the primary action; hover deepens to Deep Cobalt with a 1px lift and paper shadow. **Line** (transparent, strong rule border) for secondary; hover inks the border and adds a 5% cobalt wash. **Icon** buttons are 44px squares with a hairline border. On the plate, the ink button inverts to On Plate fill with Plate text.
+Slanted and decisive. All share 48px height, Montserrat 800 at 0.86rem, +0.08em uppercase.
+- **Primary:** cyan parallelogram, Space 0 text, cyan lift shadow; hover Lit Cyan, active 1px drop.
+- **Line:** Hairline Strong outline on a faint navy fill, ice text; hover turns the outline cyan with an 8% cyan wash.
+- **Small** variant: 40px, 0.74rem. **Ghost:** unslanted, Mist text, 40px. **Icon button:** 44px square, 4px corners, hairline; pressed fills cyan.
 
-### Vote (Signature)
-The hold-to-stamp button. Cobalt at rest with a "hold to stamp" hint; holding for 650ms sweeps a violet fill left to right; a tap arms it (violet with a small nudge) and a second tap within 4s confirms. Cast: violet text on an 8% violet wash with a violet border ("Your vote"). Spent or closed: transparent with a hairline border and Soft Cobalt text.
+### Vote Button (signature)
+Press and hold 650ms to cast: an ice fill sweeps left to right inside the cyan parallelogram. A click or Enter arms it instead (ice fill, pulsing cyan ring) and a second activation confirms; it stays armed with no time limit until blur or Escape. Once cast it becomes an outlined cyan "your vote" state; spent and closed states are disabled with Dim Mist text on a hairline outline. Large variant: 56px, min 14rem.
 
-### Slip (Signature)
-The nominee card as a ballot slip: Slip White, hairline ink border, resting paper shadow. A stub row carries the serial (No. 01), category and standing in uppercase Label type, separated from the body by the perforation and edge notches. Body: 4:3 duotone portrait, wide name, company line, tagline, clamped description, tally (Numeral total, gap to the next place, a 4px cobalt progress bar), then the vote and icon actions. Once voted, the border turns violet and the COUNTED stamp is pressed on at -14deg.
+### Chips and Toggles
+Pill chips (40px, hairline, Mist text) for nominations and the shortlist; active fills cyan with Space 0 text at 600. The segmented control is a pill track with a Space 3 active segment.
 
-### Stamp
-A rough-edged violet rubber stamp (SVG with turbulence displacement): double ring, circular legend, COUNTED, and the ballot serial. It lands with a scale-down from 2.2x and blur, at about 88% opacity.
+### Nominee Card
+Space 1 to #050f22 gradient, 8px corners, hairline border, 5:4 portrait with a navy fade at the base, slanted rank tag top-left (cyan for the leader), star toggle top-right. Body: title name, company line, the nomination in cyan sentence case below them, tagline, three-line clamped description, tabular tally with a 4px blue-to-cyan bar, then vote, compare and share actions. On mouse it tilts up to 7deg in perspective; touch and reduced motion stay flat. The leader gets a 40% cyan border; the voted card a full cyan ring and a one-shot expanding cyan pulse.
 
-### Counter
-The countdown as a numbering machine: a Slip White frame with a double printed rule, unit labels in tracked Label type, and each digit on its own cobalt wheel with a mid-split gradient.
+### Search
+52px field, Hairline Strong border, 4px corners, translucent Space 1 fill, cyan border on focus, cyan caret, keyboard hint chip and a clear button.
 
-### Chips and Search
-Category chips are 40px hairline-bordered tags; pressed chips fill with cobalt. Search is a 46px Slip White field with a strong rule border, violet caret, and on focus an ink border plus a 3px violet halo.
+### Countdown
+Four slanted cells (min 4.4rem) with a Space 3 to Space 1 gradient, numeral digits, Mist units, cyan uppercase label above.
 
-### Count Board
-The count is printed in reverse on the cobalt plate with faint concentric line fields. Rows are 68px Raised Plate bars on a 76px pitch that slide to their new rank; the top three invert to On Plate with Plate text. The voter's own row gets a 2px inset violet outline. A segmented Now / Projected control and a live toggle use On Plate rules at 45%. The feed lists arrivals between dashed plate rules with tally-green "+1" marks.
+### Vote Mark (signature)
+The confirmation: a cyan-tinted strip with the ice F mark, "vote cast" label in cyan and the receipt serial. It wipes in left to right and a single light sweep crosses it once, then it rests. It lands on a clear strip of the card, never over text.
 
-### Nominee Sheet and Receipt
-The sheet is a Slip White panel sliding from the right (from the bottom on phones) behind a cobalt-tinted backdrop, edged with a 1.5px ink rule; its facts grid uses Label over Numeral. The receipt is a floating plate-cobalt bar with the voter's portrait, the serial, share and undo.
+### Crystal Trophy (signature)
+WebGL (react-three-fiber): a faceted, transmissive crystal spike (ior 1.5, cyan attenuation) with two smaller shards, the F mark lit inside, a dark metal base with a cyan ring, over a planet with a cyan-to-blue atmosphere rim and a snow-capped ridge. Camera fov 32, dpr capped at 1.75. It renders on demand under reduced motion, pauses off screen or in a hidden tab, and falls back to a static SVG trophy without WebGL.
 
-### Guilloche and Microtext
-Rosettes are hypotrochoid rings generated in code and stroked at 0.5 to 0.6 units in cobalt; the hero seal turns once every 240s. The microtext line repeats the award name under the masthead. Both are aria-hidden.
+### Masthead, Receipt, Sheet, Compare
+The masthead is 82% Space 0 with a 12px backdrop blur and a hairline base. The receipt toast floats bottom-centre on Space 1 with a 50% cyan border. The nominee sheet and the head-to-head dialog are native dialogs on Space 1 with Hairline Strong borders, docking to the bottom on phones. The compare tray carries a cyan parallelogram tab on its top edge.
+
+### Share Card
+The canvas share image repeats the world: starfield, planet arc, F lockup, italic "AWARDS 2026" with cyan "AWARDS", a portrait plate, a cyan slant rule and a crystal "I voted" badge, all in the palette above.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** print every reading element in Cobalt Intaglio Ink (#1f2f86) or Soft Cobalt (#39468f) on Security Paper (#eef2ee) or Slip White (#f9fbf9).
-- **Do** reserve Methyl-Violet Stamp (#6c2fae) for casting, confirming and having voted, plus the focus ring, caret and selection.
-- **Do** set headings in Archivo at width 125 and numbers in Archivo at width 100 with tabular figures.
-- **Do** keep corners at 2px and borders at 1px or 1.5px ink rules.
-- **Do** press portraits into ink as duotones (grayscale image screened over cobalt) so the set reads as one print run.
-- **Do** keep guilloche, wave bands and microtext at hairline weight and aria-hidden.
-- **Do** confine Tally Green (#8fe3b3) to live-arrival marks on the cobalt plate.
+- **Do** keep the ground in the navy steps (#030814, #06142c, #0a2147, #10306a) and the type in ice (#eaf6ff) and Mist (#9fb3d1).
+- **Do** spend cyan (#2fd4ff) on one action or one winner per region; hover to #6fe2ff.
+- **Do** cut actions and counters on the brand slant (skewX(-14deg) on a `::before`) so focus rings stay rectangular.
+- **Do** set titles and labels in Montserrat 800 to 900 uppercase and reading text in Onest with tabular numerals.
+- **Do** give every 3D or animated element a reduced-motion path and a static fallback.
 
 ### Don't:
-- **Don't** use black, gold, cream paper or full-colour glossy photography; that is the awards-show default this world refuses.
-- **Don't** use violet for categories, leaders, promotions or decoration.
-- **Don't** round cards or buttons beyond 2px or add glossy, glassy or neon effects.
-- **Don't** add hard offset shadows; shadows are soft, negative-spread and cobalt-tinted.
-- **Don't** put small uppercase kickers above headings; uppercase Label type belongs to ballot fields (stubs, units, fact labels) only.
-- **Don't** introduce colours outside the token set as raw hex in components.
+- **Don't** introduce gold, laurels, a second accent colour or paper textures.
+- **Don't** use glassmorphism panels; crystal belongs to the trophy and the vote mark only.
+- **Don't** use hard offset shadows; depth is tonal layering, ambient drops or cyan glow.
+- **Don't** italicise body copy, or set display type in anything but Montserrat.
+- **Don't** present real people from the league's materials as nominees; demo data is labeled.

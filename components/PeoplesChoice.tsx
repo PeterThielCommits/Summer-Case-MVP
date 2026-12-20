@@ -1,5 +1,5 @@
 "use client";
-import { ArrowDown, RotateCcw, Search, Share2, Star, X } from "lucide-react";
+import { ArrowDown, Check, RotateCcw, Search, Share2, Star, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, EVENT, NOMINEES, type Category } from "@/lib/data";
@@ -36,6 +36,7 @@ export function PeoplesChoice() {
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
+  const receiptTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Deep links: #nominee=<id> opens that card, so a shared link lands on the nominee.
   useEffect(() => {
@@ -66,7 +67,7 @@ export function PeoplesChoice() {
     setOpenId(id);
   }, []);
   const close = useCallback(() => {
-    history.replaceState(null, "", location.pathname + location.search);
+    if (HASH.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     setOpenId(null);
   }, []);
 
@@ -88,10 +89,18 @@ export function PeoplesChoice() {
     setReceiptOpen(true);
     setNotice(t.counted_(byId[id].name[lang], b.serial));
     setTimeout(() => setJustVoted(null), 1200);
+    clearTimeout(receiptTimer.current);
+    receiptTimer.current = setTimeout(() => { if (!document.querySelector(".receipt")?.contains(document.activeElement)) setReceiptOpen(false); }, 7000); // the masthead and the card keep the receipt after this
     navigator.vibrate?.([12, 40, 24]);
   };
 
-  const withdraw = () => { race.withdraw(); setReceiptOpen(false); setNotice(t.withdrawn); };
+  // Return focus to the nominee's vote button when the focused control disappears.
+  const refocus = (sel: string) => setTimeout(() => (document.querySelector<HTMLElement>(sel) ?? document.getElementById("ballot-title"))?.focus(), 0);
+  const withdraw = () => {
+    const id = race.ballot?.id;
+    race.withdraw(); setReceiptOpen(false); setNotice(t.withdrawn);
+    if (id) refocus(`.card [data-vote="${id}"]`);
+  };
 
   const share = async (id: string) => {
     const s = standingOf[id];
@@ -127,9 +136,9 @@ export function PeoplesChoice() {
           <div className="mast-end">
             <span className="demo-tag">{t.demo}</span>
             {mine
-              ? <button type="button" className="mast-vote" onClick={() => open(mine.id)}><span className="mast-vote-dot" aria-hidden="true" /><span>{t.voted}<span className="mast-name">: {mine.name[lang]}</span></span></button>
+              ? <button type="button" className="mast-vote" onClick={() => open(mine.id)}><Check size={16} className="mast-vote-check" aria-hidden="true" /><span className="mast-vote-label">{t.voted}<span className="mast-name">: {mine.name[lang]}</span></span><span className="mast-vote-short">{t.yourVote}</span></button>
               : <span className="mast-vote is-empty">{t.notCast}</span>}
-            <button type="button" className="lang" onClick={() => setLang(lang === "ru" ? "en" : "ru")} aria-label={t.langAria}>{t.lang}</button>
+            <button type="button" className="lang" onClick={() => setLang(lang === "ru" ? "en" : "ru")} lang={lang === "ru" ? "en" : "ru"}>{t.lang}<span className="sr-only"> · {t.langAria}</span></button>
           </div>
         </div>
       </header>
@@ -171,7 +180,7 @@ export function PeoplesChoice() {
 
         <section id="ballot" className="ballot" aria-labelledby="ballot-title">
           <div className="section-head">
-            <h2 id="ballot-title">{t.ballotTitle}</h2>
+            <h2 id="ballot-title" tabIndex={-1}>{t.ballotTitle}</h2>
             <p>{t.ballotNote}</p>
           </div>
 
@@ -255,7 +264,7 @@ export function PeoplesChoice() {
       </footer>
 
       {race.ballot && receiptOpen && mine && (
-        <div className="receipt" role="status">
+        <div className="receipt">
           <Portrait n={mine} className="receipt-face" />
           <div className="receipt-text">
             <strong>{t.receiptTitle}</strong>
@@ -263,11 +272,11 @@ export function PeoplesChoice() {
           </div>
           <button type="button" className="btn-primary btn-sm" onClick={() => share(mine.id)}><Share2 size={15} aria-hidden="true" /> {t.share}</button>
           <button type="button" className="receipt-undo" onClick={withdraw}>{t.undo}</button>
-          <button type="button" className="icon-btn" onClick={() => setReceiptOpen(false)} aria-label={t.dismiss}><X size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-btn" onClick={() => { setReceiptOpen(false); if (mine) refocus(`.card [data-vote="${mine.id}"]`); }} aria-label={t.dismiss}><X size={16} aria-hidden="true" /></button>
         </div>
       )}
 
-      <Compare ids={compareIds} race={race} onRemove={(id) => setCompareIds((c) => c.filter((x) => x !== id))} onClear={() => setCompareIds([])} onOpen={open} />
+      <Compare ids={compareIds} race={race} onRemove={(id) => setCompareIds((c) => c.filter((x) => x !== id))} onClear={() => { const first = compareIds[0]; setCompareIds([]); refocus(`[data-compare="${first}"]`); }} onOpen={open} />
 
       <p className="sr-only" aria-live="polite">{notice}</p>
 
@@ -280,6 +289,7 @@ export function PeoplesChoice() {
         onVote={() => openId && vote(openId)}
         onShareImage={() => openId && share(openId)}
         onClose={close}
+        notice={notice}
       />
     </>
   );

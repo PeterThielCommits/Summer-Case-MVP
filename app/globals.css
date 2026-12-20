@@ -111,7 +111,8 @@ input { caret-color: var(--cyan); }
 .mast-vote { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ice); min-height: 44px; min-width: 0; white-space: nowrap; }
 .mast-vote.is-empty { color: var(--text-2); }
 .mast-name { overflow: hidden; text-overflow: ellipsis; max-width: 16ch; }
-.mast-vote-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px rgba(47, 212, 255, 0.2); }
+.mast-vote-short { display: none; }
+.mast-vote-check { color: var(--cyan); }
 .lang {
   min-width: 44px; min-height: 36px; padding: 0 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--r);
   font: 800 0.75rem/1 var(--display); letter-spacing: 0.1em;
@@ -128,12 +129,8 @@ input { caret-color: var(--cyan); }
     radial-gradient(120% 70% at 70% 110%, rgba(29, 108, 255, 0.28), transparent 60%),
     linear-gradient(180deg, var(--space-0) 0%, var(--space-1) 100%);
 }
-.hero-scene { position: absolute; inset: 0 0 0 38%; z-index: -1; }
+.hero-scene { position: absolute; inset: 0 0 0 38%; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32%); mask-image: linear-gradient(90deg, transparent 0, #000 32%); }
 .hero-canvas, .hero-scene-ph { width: 100%; height: 100%; }
-.hero-scene::after { /* lets the copy column read cleanly over the scene edge */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, var(--space-0) 0%, rgba(3, 8, 20, 0) 30%);
-}
 .hero-inner { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: clamp(2.5rem, 7vh, 5rem) var(--pad) 2rem; display: flex; align-items: center; }
 .hero-copy { max-width: 37rem; display: grid; gap: 1.6rem; }
 .hero-title { display: grid; font-family: var(--display); text-transform: uppercase; line-height: 0.9; }
@@ -270,7 +267,7 @@ h2 { font: 900 clamp(2rem, 4.4vw, 3.2rem)/1 var(--display); text-transform: uppe
   padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(3, 8, 20, 0.75); color: var(--cyan); font-size: 0.78rem; font-weight: 600;
 }
 .card-body { display: flex; flex-direction: column; gap: 0.55rem; flex: 1; padding: 1rem 1.15rem 1.15rem; }
-.card-cat { color: var(--cyan); font: 700 0.7rem/1.3 var(--display); letter-spacing: 0.1em; text-transform: uppercase; }
+.card-cat { color: var(--cyan); font-size: 0.85rem; line-height: 1.35; margin-top: -0.2rem; }
 .card-name { font: 800 1.35rem/1.15 var(--display); letter-spacing: -0.01em; }
 .card-name button { text-align: left; }
 .card-name button:hover { color: var(--cyan); }
@@ -402,6 +399,12 @@ h2 { font: 900 clamp(2rem, 4.4vw, 3.2rem)/1 var(--display); text-transform: uppe
 .receipt-undo:hover { color: var(--ice); }
 .receipt .icon-btn { border: 0; }
 /* the compare tray steps up while the receipt is showing */
+body:has(.cmp-tray) main { padding-bottom: 12rem; }
+/* keep keyboard focus clear of the fixed tray and receipt (WCAG 2.4.11) */
+html:has(.cmp-tray) { scroll-padding-bottom: calc(196px + 2rem); }
+html:has(.receipt) { scroll-padding-bottom: calc(196px + 7.5rem); }
+html:has(.receipt):not(:has(.cmp-tray)) { scroll-padding-bottom: 7rem; }
+.cmp-tray:not(:has(.cmp-chip + .cmp-chip:not(.cmp-chip-empty))):not(:focus-within):not(:hover) .cmp-tray-list { display: none; }
 body:has(.receipt) .cmp-tray { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
 /* ---------- nominee sheet ---------- */
@@ -445,10 +448,11 @@ body:has(.receipt) .cmp-tray { bottom: calc(5.5rem + env(safe-area-inset-bottom)
   .lockup-mark { width: 32px; }
   .lockup-words { font-size: 0.7rem; }
   .mast-vote.is-empty, .mast-name { display: none; }
-  .mast-vote { font-size: 0; gap: 0; min-width: 44px; justify-content: center; }
+  .mast-vote-label { display: none; }
+  .mast-vote-short { display: inline; }
   .hero { min-height: auto; max-height: none; grid-template-rows: auto auto auto; }
   .hero-scene { position: relative; inset: auto; height: 44svh; min-height: 280px; max-height: 400px; margin-bottom: -4rem; }
-  .hero-scene::after { background: linear-gradient(0deg, var(--space-0) 4%, rgba(3, 8, 20, 0) 42%); }
+  .hero-scene { -webkit-mask-image: linear-gradient(0deg, transparent 2%, #000 40%); mask-image: linear-gradient(0deg, transparent 2%, #000 40%); }
   .hero-inner { padding-top: 0; position: relative; }
   .hero-copy { gap: 1.25rem; }
   .podium { grid-template-columns: 1fr; gap: 0.5rem; padding-top: 1.5rem; }
@@ -478,6 +482,7 @@ body:has(.receipt) .cmp-tray { bottom: calc(5.5rem + env(safe-area-inset-bottom)
   .receipt { flex-wrap: wrap; }
   .receipt-text { flex-basis: calc(100% - 110px); }
   body:has(.receipt) .cmp-tray { bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
+  html:has(.receipt) { scroll-padding-bottom: calc(196px + 10.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

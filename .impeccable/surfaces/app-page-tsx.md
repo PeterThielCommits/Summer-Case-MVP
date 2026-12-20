@@ -19,6 +19,6 @@ STORY: The visitor sees the trophy, the time left and the top three, finds a nom
 
 FIRST VIEWPORT: Left: F mark lockup, "People's Choice" huge with "AWARDS 2026" italic cyan, a one-line promise, the countdown and the primary "Vote" action. Right: the WebGL crystal trophy over the planet arc. The top-three strip sits along the bottom edge. On phones the trophy sits above the title, then the countdown, the action and the top three.
 
-FORM: seed: none (pinned) — "Вот их логотип, инстаграм аккаунт… Ты должен полностью анализировать их дизайн… выбрать полностью элементы их логотип… добавь некоторые 3д элементы которые дают прям вау эффект". The brand world is pinned by the user's own materials.
+FORM: seed:6c3d7b053733dd56 (rolled for the superseded ballot direction; the client's brand pin now governs world and first surface) — "Вот их логотип, инстаграм аккаунт… Ты должен полностью анализировать их дизайн… выбрать полностью элементы их логотип… добавь некоторые 3д элементы которые дают прям вау эффект". The brand world is pinned by the user's own materials.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

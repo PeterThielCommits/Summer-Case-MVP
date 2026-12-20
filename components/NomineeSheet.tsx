@@ -19,9 +19,10 @@ type Props = {
   onVote: () => void;
   onShareImage: () => void;
   onClose: () => void;
+  notice?: string;
 };
 
-export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, onShareImage, onClose }: Props) {
+export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, onShareImage, onClose, notice }: Props) {
   const { t, lang } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
@@ -61,9 +62,9 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
           <div className="sheet-top">
             <Portrait n={n} className="sheet-face" eager />
             <div>
-              <p className="card-cat">{t.catFull[n.category]}</p>
               <h2 id="sheet-title" className="sheet-name">{n.name[lang]}</h2>
               <p className="sheet-co">{n.role[lang]}, <strong>{n.company}</strong> · {n.city[lang]}</p>
+              <p className="card-cat">{t.catFull[n.category]}</p>
             </div>
           </div>
           <p className="sheet-tagline">{n.tagline[lang]}</p>
@@ -77,7 +78,7 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
             <div><dt>{t.facts.stage}</dt><dd>{n.stage}</dd></div>
           </dl>
           <div className="sheet-vote">
-            <VoteButton name={n.name[lang]} state={voteState} onVote={onVote} size="lg" />
+            <VoteButton id={n.id} name={n.name[lang]} state={voteState} onVote={onVote} onMine={onClose} size="lg" />
             {voteState === "mine" && <VoteMark serial={serial} />}
           </div>
           <div className="sheet-share">
@@ -98,6 +99,8 @@ export function NomineeSheet({ n, standing, rising, voteState, serial, onVote, o
               </figure>
             </div>
           </div>
+          {/* the page's live region is inert behind the modal, so the sheet announces its own status */}
+          <p className="sr-only" aria-live="polite">{notice}</p>
         </div>
       )}
     </dialog>

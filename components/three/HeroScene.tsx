@@ -19,7 +19,9 @@ const F_MID: [number, number][] = [[35, 22], [86, 22], [80, 35], [29, 35]];
 function hasWebGL() {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext(); // free the probe context; browsers cap live contexts
+    return !!gl;
   } catch {
     return false;
   }
@@ -107,12 +109,13 @@ function FMark() {
     });
   }, []);
   return (
+    // Drawn after the transmissive glass with no depth test, so refraction and inner facets never smear it.
     <group scale={0.0066}>
-      <mesh geometry={top}>
-        <meshBasicMaterial color={ICE} toneMapped={false} />
+      <mesh geometry={top} renderOrder={20}>
+        <meshBasicMaterial color={ICE} transparent depthTest={false} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh geometry={mid}>
-        <meshBasicMaterial color={new THREE.Color(CYAN).multiplyScalar(1.6)} toneMapped={false} />
+      <mesh geometry={mid} renderOrder={20}>
+        <meshBasicMaterial color={new THREE.Color(CYAN).multiplyScalar(1.6)} transparent depthTest={false} depthWrite={false} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -164,7 +167,7 @@ function Trophy({ glow, animate }: { glow: THREE.Texture; animate: boolean }) {
   );
   const main = useMemo(() => crystalGeometry(3.3, 0.62, 6, 1), []);
   const small = useMemo(() => crystalGeometry(1.25, 0.26, 5, 7, 0.02), []);
-  const tiny = useMemo(() => crystalGeometry(0.85, 0.2, 5, 19, 0.02), []);
+  const tiny = useMemo(() => crystalGeometry(0.55, 0.18, 5, 19, 0.02), []); // stays below the F
 
   useFrame((s, dt) => {
     if (!animate) return;
@@ -204,7 +207,7 @@ function Trophy({ glow, animate }: { glow: THREE.Texture; animate: boolean }) {
         <group ref={crystal}>
           <Shard geo={main} glass={glass} edgeOpacity={0.4} />
           <Shard geo={small} glass={shardGlass} position={[0.5, 0, -0.32]} rotation={[-0.15, 0.6, -0.42]} edgeOpacity={0.14} />
-          <Shard geo={tiny} glass={shardGlass} position={[-0.48, 0, 0.3]} rotation={[0.12, 2, 0.48]} edgeOpacity={0.14} />
+          <Shard geo={tiny} glass={shardGlass} position={[-0.46, 0, -0.34]} rotation={[0.12, 2, 0.4]} edgeOpacity={0.14} />
           <Glow map={glow} color={ICE} scale={0.45} position={[3.3 * 0.08, 3.3, 0]} opacity={0.8} />
         </group>
         <group ref={mark} position={[0.02, 0.8, 0]}>
@@ -320,36 +323,48 @@ function Mountains() {
   const geo = useMemo(() => {
     const pos: number[] = [];
     const col: number[] = [];
-    const base = new THREE.Color("#030b1e");
-    const snow = new THREE.Color("#8fb4e0");
-    const n = 110;
+    const navy = new THREE.Color("#030b1e");
+    const rock = new THREE.Color("#12305e");
+    const snow = new THREE.Color("#e4f2ff");
+    const ice = new THREE.Color("#8fbbe6");
+    const haze = new THREE.Color("#1d5fd0"); // horizon glow the ends dissolve into
+    const n = 96;
     const peaks = Array.from({ length: n + 1 }, (_, i) => {
-      const x = -70 + (140 * i) / n + (rand(i * 5.3) - 0.5) * 0.6;
-      const fade = Math.max(0, 1 - Math.pow(Math.abs(x) / 70, 4));
-      const ridge = 0.9 + Math.sin(x * 0.21) * 0.5 + Math.sin(x * 0.53 + 1) * 0.3;
-      return [x, (i % 2 ? 0.2 + rand(i) * 0.4 : ridge + rand(i * 3.1) * 1.1) * fade * 0.75] as const;
+      const x = -40 + (80 * i) / n + (rand(i * 5.3) - 0.5) * 0.7;
+      const fade = 1 - THREE.MathUtils.smoothstep(Math.abs(x), 9, 22);
+      // low foothills, a few named-looking summits, valleys of uneven depth
+      const summits = [[-8.5, 2], [-3, 1.2], [5.5, 2.6], [12.5, 1.8]].reduce((a, [c, k]) => a + k * Math.exp(-((x - c) ** 2) / 9), 0);
+      const massif = 0.4 + Math.sin(x * 0.31 + 0.6) * 0.18 + Math.sin(x * 0.83 + 2) * 0.12 + summits;
+      const h = i % 2 ? massif * (0.55 + rand(i) * 0.3) : massif * (0.85 + Math.pow(rand(i * 3.1), 2) * 0.35);
+      const hh = Math.max(0.1, h * (0.25 + 0.75 * fade));
+      // snowline: a fixed altitude, so only the taller summits wear caps (about their upper third)
+      return { x, h: hh, s: Math.min(hh, Math.max(1.15 + rand(i + 4) * 0.2, hh * 0.64)), a: fade };
     });
+    const push = (x: number, y: number, c: THREE.Color, a: number) => {
+      pos.push(x, y, 0);
+      const t = c.clone().lerp(haze, (1 - a) * 0.7);
+      col.push(t.r, t.g, t.b, a);
+    };
     for (let i = 0; i < n; i++) {
-      const [x0, h0] = peaks[i];
-      const [x1, h1] = peaks[i + 1];
-      const tri = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, shade: number) => {
-        pos.push(ax, ay, 0, bx, by, 0, cx, cy, 0);
-        for (const y of [ay, by, cy]) {
-          const c = base.clone().lerp(snow, Math.min(1, Math.max(0, (y - 0.9) / 0.9)) * shade * 0.6);
-          col.push(c.r, c.g, c.b);
-        }
-      };
-      tri(x0, -6, x1, -6, x0, h0, 0.6 + rand(i) * 0.4);
-      tri(x1, -6, x1, h1, x0, h0, 0.4 + rand(i + 9) * 0.5);
+      const p0 = peaks[i], p1 = peaks[i + 1];
+      const shade = p1.h < p0.h ? 1 : 0.62; // right-facing slopes catch the key light
+      const top = snow.clone().multiplyScalar(shade), low = ice.clone().multiplyScalar(shade);
+      // snow cap band
+      push(p0.x, p0.s, low, p0.a); push(p1.x, p1.s, low, p1.a); push(p1.x, p1.h, top, p1.a);
+      push(p0.x, p0.s, low, p0.a); push(p1.x, p1.h, top, p1.a); push(p0.x, p0.h, top, p0.a);
+      // rock to deep navy, dissolving into the horizon glow at the foot
+      push(p0.x, -1.6, navy, 0); push(p1.x, -1.6, navy, 0); push(p1.x, p1.s, rock, p1.a);
+      push(p0.x, -1.6, navy, 0); push(p1.x, p1.s, rock, p1.a); push(p0.x, p0.s, rock, p0.a);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 4));
     return g;
   }, []);
   return (
+    // Alpha-blended but kept in the opaque pass (no `transparent`), so the glass still refracts it and the additive atmosphere glows over it.
     <mesh geometry={geo} position={[0, -0.95, -16]} scale={0.55}>
-      <meshBasicMaterial vertexColors />
+      <meshBasicMaterial vertexColors toneMapped={false} blending={THREE.CustomBlending} blendSrcAlpha={THREE.OneFactor} blendDstAlpha={THREE.OneMinusSrcAlphaFactor} />
     </mesh>
   );
 }
@@ -503,11 +518,29 @@ export function HeroFallback({ className }: { className?: string }) {
             <stop offset="0.5" stopColor={CYAN} stopOpacity="0.18" />
             <stop offset="1" stopColor={BLUE} stopOpacity="0.35" />
           </linearGradient>
+          <linearGradient id="h3d-planet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0a2147" />
+            <stop offset="0.6" stopColor="#020713" />
+          </linearGradient>
+          {/* fades the horizon out at the svg edges so it never ends in a hard box */}
+          <radialGradient id="h3d-fade-g" cx="200" cy="370" r="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0.55" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </radialGradient>
+          <mask id="h3d-fade">
+            <rect x="-60" y="0" width="520" height="480" fill="url(#h3d-fade-g)" />
+          </mask>
           <radialGradient id="h3d-pool" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0" stopColor={CYAN} stopOpacity="0.6" />
             <stop offset="1" stopColor={CYAN} stopOpacity="0" />
           </radialGradient>
         </defs>
+        {/* planet horizon */}
+        <g mask="url(#h3d-fade)">
+          <path d="M-60 430 Q200 300 460 430 V480 H-60 Z" fill="url(#h3d-planet)" />
+          <path d="M-60 430 Q200 300 460 430" fill="none" stroke={BLUE} strokeWidth="6" strokeOpacity="0.5" filter="url(#h3d-glow)" />
+          <path d="M-60 430 Q200 300 460 430" fill="none" stroke={CYAN} strokeWidth="1.8" filter="url(#h3d-glow)" />
+        </g>
         <ellipse cx="200" cy="392" rx="170" ry="34" fill="url(#h3d-pool)" />
         {/* pedestal */}
         <path d="M80 392 L92 372 H308 L320 392 Z" fill="#0c2048" />

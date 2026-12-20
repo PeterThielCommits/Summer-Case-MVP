@@ -8,8 +8,8 @@ const DISPLAY = "'Montserrat Variable', 'Montserrat', sans-serif";
 const BODY = "'Onest Variable', 'Onest', sans-serif";
 
 const CARD = {
-  ru: { scan: "Голосуйте", scanSub: "Наведите камеру", voted: "Я ГОЛОСУЮ", event: "20 ДЕКАБРЯ 2026 · АЛМАТЫ" },
-  en: { scan: "Vote", scanSub: "Point your camera", voted: "I VOTED", event: "20 DECEMBER 2026 · ALMATY" },
+  ru: { scan: "Голосуйте", scanSub: "Наведите камеру", voted: "Я ГОЛОСУЮ", event: "20 ДЕКАБРЯ 2026 · АЛМАТЫ", demo: "Демо-версия · номинанты и цифры вымышлены" },
+  en: { scan: "Vote", scanSub: "Point your camera", voted: "I VOTED", event: "20 DECEMBER 2026 · ALMATY", demo: "Demo build · nominees and figures are fictional" },
 };
 
 // Relative on the server (no location); components using it render the URL after mount.
@@ -238,7 +238,8 @@ export async function renderShareCard(n: Nominee, lang: Lang, rank: number, vote
   text(g, k.scanSub, qx + qs / 2, qy + qs + 72, `400 20px ${BODY}`, C.text2, "center");
 
   // Event line on the planet.
-  text(g, k.event, W / 2, H - 58, `800 22px ${DISPLAY}`, C.ice, "center", "5px");
+  text(g, k.event, W / 2, H - 70, `800 22px ${DISPLAY}`, C.ice, "center", "5px");
+  text(g, k.demo, W / 2, H - 34, `400 18px ${BODY}`, C.text2, "center");
 
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"));
 }

@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { NOMINEES } from "./data";
 
 const KEY = "fla26-shortlist";
 
 function read(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && NOMINEES.some((n) => n.id === x)) : [];
   } catch {
     return [];
   }
